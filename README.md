@@ -2,21 +2,13 @@
 
 React, Vite, TypeScript, Tailwind CSS and Motion. Every push to `main` builds the site and publishes it to GitHub Pages.
 
-## Put it online
+## Publishing
 
-1. Create an empty **public** repository named `vncntz.github.io`. Leave "Add a README" off.
-   Any other name also works. The address then becomes `https://vncntz.github.io/<name>/`.
-2. In this folder, run:
+The site is at <https://vncntz.github.io>. Pushing to `main` updates it in about a minute.
 
-   ```sh
-   git remote add origin https://github.com/Vncntz/vncntz.github.io.git
-   git push -u origin main
-   ```
-
-3. In the repository, open **Settings > Pages** and set **Source** to **GitHub Actions**.
-4. Open **Actions > Deploy to GitHub Pages** and press **Run workflow**. The run that started with your push may
-   have failed, because Pages was not switched on yet. This one should pass in about a minute.
-5. Open <https://vncntz.github.io>. From now on every push to `main` updates it.
+**Settings > Pages > Source** must be **GitHub Actions**. GitHub sets it to "Deploy from a branch" on a new
+`username.github.io` repository, which publishes the source files as they are, and the page is blank.
+If that happens, change the setting, then open **Actions > Deploy to GitHub Pages** and press **Run workflow**.
 
 ## Add a project video
 

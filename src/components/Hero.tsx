@@ -6,17 +6,21 @@ import {
   useSpring,
   useTransform,
 } from 'motion/react'
-import { useRef, useState, type PointerEvent } from 'react'
+import { useLayoutEffect, useRef, useState, type PointerEvent, type RefObject } from 'react'
 import { profile } from '../data/profile'
 import { follow, settle, snappy } from '../lib/motion'
-import { useMediaQuery } from '../lib/useMediaQuery'
 import { GitHubIcon, LinkedInIcon } from './BrandIcons'
 import { EngineerCard, newCard, type CardState } from './EngineerCard'
 
+/** How the card lies before the first scroll: scale, and degrees back and round. */
+const rest = { scale: 1.06, tilt: 56, turn: -7 }
+const perspective = 1300
+
 export function Hero() {
   const section = useRef<HTMLElement>(null)
+  const text = useRef<HTMLDivElement>(null)
+  const cardFrame = useRef<HTMLDivElement>(null)
   const still = useReducedMotion() ?? false
-  const narrow = useMediaQuery('(max-width: 639px)')
   const [card, setCard] = useState<CardState>(newCard)
 
   // 0 when the page opens, 1 when the pinned hero lets go.
@@ -28,11 +32,11 @@ export function Hero() {
   const textOpacity = useTransform(progress, [0.03, 0.22], [1, 0])
   const textVisibility = useTransform(progress, (p) => (p > 0.23 ? 'hidden' : 'visible'))
 
-  const cardStart = narrow ? 41 : 34
-  const cardY = useTransform(progress, (p) => `${cardStart * (1 - Math.min(1, p / 0.58))}vh`)
-  const cardScale = useTransform(progress, [0, 0.58], [1.06, 1])
-  const cardTilt = useTransform(progress, [0, 0.58], [56, 0])
-  const cardTurn = useTransform(progress, [0, 0.58], [-7, 0])
+  const cardStart = useCardStart(text, cardFrame)
+  const cardY = useTransform([progress, cardStart], ([p, start]: number[]) => start! * (1 - Math.min(1, p! / 0.58)))
+  const cardScale = useTransform(progress, [0, 0.58], [rest.scale, 1])
+  const cardTilt = useTransform(progress, [0, 0.58], [rest.tilt, 0])
+  const cardTurn = useTransform(progress, [0, 0.58], [rest.turn, 0])
 
   const captionOpacity = useTransform(progress, [0.52, 0.7], [0, 1])
   const captionY = useTransform(progress, [0.52, 0.7], [48, 0])
@@ -63,13 +67,14 @@ export function Hero() {
     >
       <div className={still ? 'py-32' : 'sticky top-0 h-svh overflow-hidden'}>
         <motion.div
+          ref={text}
           className={`shell z-10 text-center ${still ? 'relative mb-20' : 'absolute inset-x-0 top-[clamp(5.75rem,14.5svh,10.5rem)] origin-top'}`}
           style={still ? undefined : { y: textY, scale: textScale, opacity: textOpacity, visibility: textVisibility }}
         >
           <motion.div initial={{ opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} transition={{ ...settle, delay: 0.05 }}>
             <h1 className="title-hero">{profile.name}</h1>
             <p className="lede mx-auto mt-6 max-w-[36rem] text-ink">{profile.headline}</p>
-            <p className="mx-auto mt-4 max-w-[35rem] text-ink-2 max-sm:text-base [@media(max-height:760px)]:hidden">
+            <p className="mx-auto mt-4 max-w-[35rem] text-ink-2 max-sm:text-base [@media(max-height:800px)]:hidden">
               {profile.intro}
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
@@ -92,7 +97,10 @@ export function Hero() {
         </motion.div>
 
         <div className={still ? 'shell' : 'absolute inset-0 grid place-items-center pt-14'}>
-          <div className="mx-auto w-[min(86vw,46rem,calc((100svh-21rem)*1.586))] min-w-[17rem]">
+          <div
+            ref={cardFrame}
+            className="mx-auto w-[min(86vw,46rem,calc((100svh-21rem)*1.586))] min-w-[17rem]"
+          >
             <motion.div
               initial={still ? false : { opacity: 0, y: 140 }}
               animate={{ opacity: 1, y: 0 }}
@@ -103,7 +111,7 @@ export function Hero() {
                 style={
                   still
                     ? undefined
-                    : { y: cardY, scale: cardScale, rotateX, rotateY, rotateZ: cardTurn, transformPerspective: 1300 }
+                    : { y: cardY, scale: cardScale, rotateX, rotateY, rotateZ: cardTurn, transformPerspective: perspective }
                 }
               >
                 <div aria-hidden="true" className="card-halo" />
@@ -123,6 +131,47 @@ export function Hero() {
       </div>
     </section>
   )
+}
+
+/**
+ * How far below its final place the card starts, in pixels. It normally rests low on the
+ * screen. When the window is short it moves down further, so it never covers the buttons.
+ */
+function useCardStart(text: RefObject<HTMLElement | null>, frame: RefObject<HTMLElement | null>) {
+  const start = useMotionValue(0)
+
+  useLayoutEffect(() => {
+    const textBlock = text.current
+    const card = frame.current
+    if (!textBlock || !card) return
+
+    const measure = () => {
+      const width = card.offsetWidth * rest.scale
+      const height = width / 1.586
+      const tilt = (rest.tilt * Math.PI) / 180
+      const turn = (Math.abs(rest.turn) * Math.PI) / 180
+      // The far edge shrinks with perspective, and turning the card lifts one corner.
+      const back = ((height / 2) * Math.cos(tilt)) / (1 + ((height / 2) * Math.sin(tilt)) / perspective)
+      const reach = back + (width / 2) * Math.sin(turn)
+
+      const centre = card.offsetTop + card.offsetWidth / 1.586 / 2
+      const clear = textBlock.offsetTop + textBlock.offsetHeight + 24
+      const low = window.innerHeight * (window.innerWidth < 640 ? 0.4 : 0.34)
+      start.set(Math.max(low, clear + reach - centre))
+    }
+
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(textBlock)
+    observer.observe(card)
+    window.addEventListener('resize', measure)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', measure)
+    }
+  }, [text, frame, start])
+
+  return start
 }
 
 function CardControls({ state, onChange }: { state: CardState; onChange: (next: CardState) => void }) {
