@@ -12,7 +12,7 @@ If that happens, change the setting, then open **Actions > Deploy to GitHub Page
 
 ## Add a project video
 
-1. Export an `.mp4` (H.264 video, AAC audio). 15 to 30 seconds at 1080p and under 15 MB loads quickly. To shrink one:
+1. Export an `.mp4` (H.264 video, AAC audio). 15 to 90 seconds at 1080p and under 20 MB loads quickly. To shrink one:
 
    ```sh
    ffmpeg -i input.mov -vf "scale=1920:-2" -c:v libx264 -crf 26 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart bathala.mp4
