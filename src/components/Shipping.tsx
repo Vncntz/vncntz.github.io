@@ -9,8 +9,8 @@ import {
   useSpring,
 } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
-import { stages, type Skill } from '../data/shipping'
-import { narrow, panes, wide } from '../lib/lattice'
+import { groups, type Skill } from '../data/shipping'
+import { narrowSize, pane, wideRows } from '../lib/lattice'
 import { follow, settle } from '../lib/motion'
 import { useMediaQuery } from '../lib/useMediaQuery'
 import { Capiz } from './Capiz'
@@ -19,7 +19,7 @@ import { ToolIcon } from './ToolIcons'
 /** A skill in its pane. */
 interface Tile {
   skill: Skill
-  stage: number
+  group: number
   column: number
   row: number
 }
@@ -27,37 +27,44 @@ interface Tile {
 interface Layout {
   columns: number
   rows: number
-  /** Panes across for each stage, when they stand side by side. */
+  /** Panes across for each group, when they stand side by side. */
   spans?: number[]
   tiles: Tile[]
 }
 
-const across = wide.map((pattern) => pattern[0]!.length)
-const before = across.map((_, stage) => across.slice(0, stage).reduce((sum, count) => sum + count, 0))
+const spans = groups.map((group) => group.columns)
+const before = spans.map((_, group) => spans.slice(0, group).reduce((sum, count) => sum + count, 0))
 
-const place = (patterns: string[][], firstColumns: number[]) =>
-  stages.flatMap(({ skills }, stage) => {
-    const spots = panes(patterns[stage]!, firstColumns[stage])
-    return skills.map((skill, n): Tile => ({ skill, stage, column: spots[n]![0], row: spots[n]![1] }))
-  })
+const place = (across: (group: number) => number, first: (group: number) => number) =>
+  groups.flatMap(({ skills }, group) =>
+    skills.map((skill, n): Tile => {
+      const [column, row] = pane(n, across(group), first(group))
+      return { skill, group, column, row }
+    }),
+  )
 
 const wideLayout: Layout = {
-  columns: across.reduce((sum, count) => sum + count, 0),
-  rows: wide[0]!.length,
-  spans: across,
-  tiles: place(wide, before),
+  columns: spans.reduce((sum, count) => sum + count, 0),
+  rows: wideRows,
+  spans,
+  tiles: place(
+    (group) => spans[group]!,
+    (group) => before[group]!,
+  ),
 }
 const narrowLayout: Layout = {
-  columns: narrow[0]![0]!.length,
-  rows: narrow[0]!.length,
-  tiles: place(narrow, stages.map(() => 0)),
+  columns: narrowSize,
+  rows: narrowSize,
+  tiles: place(
+    () => narrowSize,
+    () => 0,
+  ),
 }
 
-const skills = stages.flatMap((stage) => stage.skills)
-const stops = skills.filter((skill) => skill.stop).map((skill) => skill.id)
-const stageOf = (id: string) => stages.findIndex((stage) => stage.skills.some((skill) => skill.id === id))
+/** The lamp stops once in each group, on its first skill. */
+const stops = groups.map(({ skills }) => skills[0]!.id)
 
-/** A capiz window with every skill in it. One lamp travels behind it, from the first stage to the last. */
+/** A capiz window with every skill in it. One lamp travels behind it, from the first group to the last. */
 export function Shipping() {
   const track = useRef<HTMLDivElement>(null)
   const still = useReducedMotion() ?? false
@@ -75,21 +82,17 @@ export function Shipping() {
     setCurrent(stops[stop]!)
   })
 
-  const goToStage = (stage: number) => {
-    const stop = stops.findIndex((id) => stageOf(id) === stage)
+  const tile = layout.tiles.find(({ skill }) => skill.id === current)!
+
+  const goToGroup = (group: number) => {
     const element = track.current
-    if (still || !element) {
-      setCurrent(stops[stop]!)
-      return
-    }
     // Already there, on a picked skill: the page does not move, so set it here.
-    if (stageOf(current) === stage) setCurrent(stops[stop]!)
+    if (still || !element || tile.group === group) setCurrent(stops[group]!)
+    if (still || !element) return
     const top = element.getBoundingClientRect().top + window.scrollY
     const distance = element.offsetHeight - window.innerHeight
-    window.scrollTo({ top: top + (distance * (stop + 0.5)) / stops.length, behavior: 'smooth' })
+    window.scrollTo({ top: top + (distance * (group + 0.5)) / stops.length, behavior: 'smooth' })
   }
-
-  const tile = layout.tiles.find(({ skill }) => skill.id === current)!
 
   return (
     <section id="shipping" className="scroll-mt-4 pt-24 sm:pt-36">
@@ -102,19 +105,19 @@ export function Shipping() {
       >
         <h2 className="title-section">How I ship</h2>
         <p className="lede mt-6 max-w-[42rem] text-ink-2">
-          Everything I use to take a feature from a note to a running server. Pick one to see what I use it for, and
-          where.
+          Everything I use to take a feature from a note to a running server, grouped by the job it does. Pick one to
+          see what I use it for, and where.
         </p>
       </motion.div>
 
       <div ref={track} className={still ? 'pt-14' : 'relative h-[420svh]'}>
         <div className={still ? '' : 'sticky top-0 flex h-svh items-center overflow-hidden pt-14'}>
-          <div className="shell [--pane:min(calc((100vw-2.5rem)/4),6.5rem,calc((100svh-20rem)/6))] lg:[--pane:min(calc((100vw-2.5rem)/12),6.25rem,calc((100svh-17.5rem)/5))]">
+          <div className="shell [--pane:min(calc((100vw-2.5rem)/3),8.5rem,calc((100svh-20rem)/3))] lg:[--pane:min(calc((100vw-2.5rem)/12),6.25rem,calc((100svh-17.5rem)/5))]">
             <div className="mx-auto" style={{ width: `calc(var(--pane) * ${layout.columns})` }}>
-              <StageLabels spans={layout.spans} active={tile.stage} onPick={goToStage} />
+              <GroupLabels spans={layout.spans} active={tile.group} onPick={goToGroup} />
               <Window key={layout.columns} layout={layout} current={tile} onPick={setCurrent} />
             </div>
-            <div className="mx-auto sm:w-[calc(var(--pane)*4)] lg:w-[calc(var(--pane)*12)]">
+            <div className="mx-auto sm:w-[calc(var(--pane)*3)] lg:w-[calc(var(--pane)*12)]">
               <Detail skill={tile.skill} />
             </div>
           </div>
@@ -124,30 +127,41 @@ export function Shipping() {
   )
 }
 
-interface StageLabelsProps {
+interface GroupLabelsProps {
   spans?: number[]
   active: number
-  onPick: (stage: number) => void
+  onPick: (group: number) => void
 }
 
-function StageLabels({ spans, active, onPick }: StageLabelsProps) {
+/** Above its panes on wide screens. Elsewhere, a strip that slides to keep the current group in view. */
+function GroupLabels({ spans, active, onPick }: GroupLabelsProps) {
+  const strip = useRef<HTMLOListElement>(null)
+
+  useEffect(() => {
+    const list = strip.current
+    const item = list?.children[active]
+    if (!list || !(item instanceof HTMLElement)) return
+    list.scrollTo({ left: item.offsetLeft - (list.clientWidth - item.offsetWidth) / 2, behavior: 'smooth' })
+  }, [active])
+
   return (
     <ol
-      className="mb-2 grid text-[0.9375rem] font-medium lg:mb-3 lg:text-lg"
-      style={{ gridTemplateColumns: (spans ?? stages.map(() => 1)).map((span) => `${span}fr`).join(' ') }}
+      ref={strip}
+      className="relative mb-2 flex overflow-x-auto text-[0.9375rem] font-medium [scrollbar-width:none] lg:mb-3 lg:grid lg:overflow-visible lg:text-lg"
+      style={spans && { gridTemplateColumns: spans.map((span) => `${span}fr`).join(' ') }}
     >
-      {stages.map(({ name }, index) => (
-        <li key={name} className="px-[calc(var(--pane)*0.025)]">
+      {groups.map(({ name }, index) => (
+        <li key={name} className="shrink-0 grow px-[calc(var(--pane)*0.025)]">
           <button
             type="button"
             onClick={() => onPick(index)}
             aria-current={index === active ? 'step' : undefined}
-            className={`block w-full pt-1 text-left transition-colors duration-300 ${
+            className={`block w-full pt-2.5 text-left transition-colors duration-300 max-lg:pr-5 lg:pt-1 ${
               index === active ? 'text-ink' : 'text-ink-3 hover:text-ink'
             }`}
           >
             {name}
-            <span aria-hidden="true" className="mt-1.5 block h-0.5 overflow-hidden rounded-full bg-line">
+            <span aria-hidden="true" className="mt-1.5 block h-0.5 overflow-hidden rounded-full bg-line max-lg:-mr-5">
               <span
                 className="block size-full origin-left bg-lit transition-transform duration-500 ease-out"
                 style={{ transform: `scaleX(${index <= active ? 1 : 0})` }}
@@ -184,8 +198,8 @@ function Window({ layout: { columns, rows, spans, tiles }, current, onPick }: Wi
     }
   }, [x, y, still, lampX, lampY])
 
-  // Side by side, all stages show. Otherwise only the current one is in the window.
-  const shown = spans ? tiles : tiles.filter((tile) => tile.stage === current.stage)
+  // Side by side, all groups show. Otherwise only the current one is in the window.
+  const shown = spans ? tiles : tiles.filter((tile) => tile.group === current.group)
 
   return (
     <div className="relative bg-[#0c0b0d]" style={{ aspectRatio: `${columns} / ${rows}` }}>
@@ -203,9 +217,9 @@ function Window({ layout: { columns, rows, spans, tiles }, current, onPick }: Wi
         className="absolute inset-0 grid"
         style={{ gridTemplateColumns: `repeat(${columns}, 1fr)`, gridTemplateRows: `repeat(${rows}, 1fr)` }}
       >
-        {shown.map(({ skill, stage, column, row }, index) => {
+        {shown.map(({ skill, group, column, row }, index) => {
           const lit = skill.id === current.skill.id
-          const state = lit ? 'lit' : stage === current.stage ? 'near' : stage < current.stage ? 'passed' : 'ahead'
+          const state = lit ? 'lit' : group === current.group ? 'near' : group < current.group ? 'passed' : 'ahead'
           return (
             <motion.li
               key={skill.id}

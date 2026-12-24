@@ -1,29 +1,10 @@
-/**
- * Where each skill sits in the window of "How I ship". "#" is a pane with a skill and "."
- * is plain shell. A stage's skills fill its "#" panes from left to right, row by row.
- */
+/** Rows in the window of "How I ship", on wide screens. */
+export const wideRows = 5
 
-/** Wide screens: one window, with the stages side by side. */
-export const wide: string[][] = [
-  ['##.', '.##', '###', '##.', '.##'],
-  ['####.', '#####', '##.##', '#####', '.####'],
-  ['.', '#', '#', '.', '#'],
-  ['#.', '##', '##', '##', '.#'],
-  ['#', '#', '.', '#', '#'],
-]
+/** Phones and tablets show one group at a time, in a window this many panes across and down. */
+export const narrowSize = 3
 
-/** Phones and tablets: the window shows one stage at a time. */
-export const narrow: string[][] = [
-  ['.##.', '#.#.', '.#.#', '##..', '.#.#', '#...'],
-  ['####', '###.', '####', '.###', '####', '####'],
-  ['....', '.#..', '..#.', '.#..', '....', '....'],
-  ['....', '#.#.', '.#.#', '#.#.', '.#.#', '....'],
-  ['....', '.#..', '...#', '#...', '..#.', '....'],
-]
-
-/** The [column, row] of every "#", in reading order. */
-export function panes(pattern: string[], firstColumn = 0): [number, number][] {
-  return pattern.flatMap((line, row) =>
-    [...line].flatMap((mark, column): [number, number][] => (mark === '#' ? [[firstColumn + column, row]] : [])),
-  )
+/** The [column, row] of the nth skill in a group, filled from left to right, then down. */
+export function pane(n: number, columns: number, firstColumn = 0): [number, number] {
+  return [firstColumn + (n % columns), Math.floor(n / columns)]
 }

@@ -8,13 +8,13 @@ export interface Skill {
   use: string
   /** The job, project or certificate that backs it up. "#name" links to an id on this page. */
   proof?: { label: string; href: string }
-  /** The light rests here while the page scrolls. The others light up when picked. */
-  stop?: boolean
 }
 
-export interface ShippingStage {
+export interface SkillGroup {
   name: string
-  /** Adding or removing a skill also changes the pattern in src/lib/lattice.ts. */
+  /** Panes across on wide screens. The groups add up to 12, and a group has room for 5 rows. */
+  columns: 1 | 2
+  /** The light rests on the first one while the page scrolls. The others light up when picked. */
   skills: Skill[]
 }
 
@@ -28,24 +28,53 @@ const certificates = { label: 'See the certificate', href: '#certificates' }
 const workflow = { label: 'See how the agents work together', href: '#workflow' }
 const thisSite = { label: 'See the code of this site', href: 'https://github.com/Vncntz/vncntz.github.io' }
 
-/** In the order a feature meets them. */
-export const stages: ShippingStage[] = [
+/** Grouped by the job each skill does, in the order a feature meets them. */
+export const groups: SkillGroup[] = [
   {
     name: 'Plan',
+    columns: 1,
     skills: [
       {
-        id: 'generative-ai',
-        name: 'Generative AI',
-        use: 'I match the model to the job: Fable, Opus and Sonnet in Claude, Neon and Hydrogen in Antigravity, Astra in Codex.',
-        proof: workflow,
-        stop: true,
+        id: 'agile',
+        name: 'Agile / Scrum',
+        use: 'How the Cards team works, with teammates in India and China.',
+        proof: cards,
       },
+      {
+        id: 'sprint-planning',
+        name: 'Sprint planning',
+        use: 'Agreeing on what fits in the next two weeks before the work starts.',
+        proof: cards,
+      },
+      {
+        id: 'sprints',
+        name: '2-week sprints',
+        use: 'The rhythm the Cards project ships in.',
+        proof: cards,
+      },
+      {
+        id: 'stand-ups',
+        name: 'Daily stand-ups',
+        use: 'A short check-in every day, so nobody stays stuck.',
+        proof: cards,
+      },
+      {
+        id: 'jira',
+        name: 'Jira',
+        use: 'Where I pick up and track tickets at work.',
+        proof: work,
+      },
+    ],
+  },
+  {
+    name: 'Business',
+    columns: 1,
+    skills: [
       {
         id: 'card-management',
         name: 'Card management',
         use: 'Card lock and unlock, PIN set and reset, linking and unlinking.',
         proof: cards,
-        stop: true,
       },
       {
         id: 'payments',
@@ -71,48 +100,48 @@ export const stages: ShippingStage[] = [
         use: 'A desktop system with QR codes and live production counts. It keeps working offline.',
         proof: fireclay,
       },
-      {
-        id: 'jira',
-        name: 'Jira',
-        use: 'Where I pick up and track tickets at work.',
-        proof: work,
-      },
-      {
-        id: 'agile',
-        name: 'Agile / Scrum',
-        use: 'How the Cards team works, with teammates in India and China.',
-        proof: cards,
-      },
-      {
-        id: 'sprints',
-        name: '2-week sprints',
-        use: 'The rhythm the Cards project ships in.',
-        proof: cards,
-      },
-      {
-        id: 'sprint-planning',
-        name: 'Sprint planning',
-        use: 'Agreeing on what fits in the next two weeks before the work starts.',
-        proof: cards,
-      },
-      {
-        id: 'stand-ups',
-        name: 'Daily stand-ups',
-        use: 'A short check-in every day, so nobody stays stuck.',
-        proof: cards,
-      },
     ],
   },
   {
-    name: 'Build',
+    name: 'AI',
+    columns: 1,
     skills: [
       {
         id: 'claude',
         name: 'Claude',
         use: 'Builds the plan once it is refined. I use Fable, Opus or Sonnet, depending on the job.',
         proof: hris,
-        stop: true,
       },
+      {
+        id: 'codex',
+        name: 'Codex',
+        use: 'Refines my plan before the build, then audits the logic, security and data after it.',
+        proof: hris,
+      },
+      {
+        id: 'antigravity',
+        name: 'Antigravity',
+        use: 'Audits the screens in a real browser. What it finds goes back to the builder.',
+        proof: recruitment,
+      },
+      {
+        id: 'cursor',
+        name: 'Cursor',
+        use: 'AI-assisted coding, debugging and code review, every day at work.',
+        proof: cards,
+      },
+      {
+        id: 'generative-ai',
+        name: 'Generative AI',
+        use: 'I match the model to the job: Fable, Opus and Sonnet in Claude, Neon and Hydrogen in Antigravity, Astra in Codex.',
+        proof: workflow,
+      },
+    ],
+  },
+  {
+    name: 'Backend',
+    columns: 2,
+    skills: [
       {
         id: 'java',
         name: 'Java',
@@ -124,19 +153,6 @@ export const stages: ShippingStage[] = [
         name: 'Spring Boot',
         use: 'REST APIs, scheduled jobs and sign-in. My three agency systems each run on their own and talk over HTTP.',
         proof: recruitment,
-        stop: true,
-      },
-      {
-        id: 'vaadin',
-        name: 'Vaadin',
-        use: 'The screens of all three agency systems, written in Java.',
-        proof: documents,
-      },
-      {
-        id: 'kotlin',
-        name: 'Kotlin',
-        use: 'Mobile apps that scan QR codes and barcodes at the loading bay.',
-        proof: fireclay,
       },
       {
         id: 'rest-apis',
@@ -157,21 +173,37 @@ export const stages: ShippingStage[] = [
         proof: fireclay,
       },
       {
-        id: 'electron',
-        name: 'Electron',
-        use: 'The desktop inventory system, built to work offline.',
-        proof: fireclay,
+        id: 'nodejs',
+        name: 'Node.js',
+        use: 'Runs behind Electron, and builds this site.',
+        proof: thisSite,
+      },
+      {
+        id: 'php',
+        name: 'PHP',
+        use: 'The language of my college capstone, an HRIS.',
+      },
+      {
+        id: 'laravel',
+        name: 'Laravel',
+        use: 'The framework behind my college capstone, an HRIS.',
+      },
+    ],
+  },
+  {
+    name: 'Screens',
+    columns: 2,
+    skills: [
+      {
+        id: 'vaadin',
+        name: 'Vaadin',
+        use: 'The screens of all three agency systems, written in Java.',
+        proof: documents,
       },
       {
         id: 'javascript',
         name: 'JavaScript',
         use: 'Desktop screens in Electron, and pages like this one.',
-        proof: thisSite,
-      },
-      {
-        id: 'nodejs',
-        name: 'Node.js',
-        use: 'Runs behind Electron, and builds this site.',
         proof: thisSite,
       },
       {
@@ -192,37 +224,62 @@ export const stages: ShippingStage[] = [
         use: 'The screens of my college capstone, an HRIS.',
       },
       {
-        id: 'php',
-        name: 'PHP',
-        use: 'The language of my college capstone, an HRIS.',
+        id: 'electron',
+        name: 'Electron',
+        use: 'The desktop inventory system, built to work offline.',
+        proof: fireclay,
       },
       {
-        id: 'laravel',
-        name: 'Laravel',
-        use: 'The framework behind my college capstone, an HRIS.',
+        id: 'kotlin',
+        name: 'Kotlin',
+        use: 'Mobile apps that scan QR codes and barcodes at the loading bay.',
+        proof: fireclay,
+      },
+    ],
+  },
+  {
+    name: 'Data',
+    columns: 1,
+    skills: [
+      {
+        id: 'mysql',
+        name: 'MySQL',
+        use: 'Each system owns its own database, and every change to a table is a versioned migration.',
+        proof: documents,
       },
       {
-        id: 'cursor',
-        name: 'Cursor',
-        use: 'AI-assisted coding, debugging and code review, every day at work.',
-        proof: cards,
+        id: 'mongodb',
+        name: 'MongoDB',
+        use: 'Features and fixes in a hotel management system.',
+        proof: fireclay,
+      },
+      {
+        id: 'room',
+        name: 'Room',
+        use: 'A database inside an Android app, so it works without a connection.',
+      },
+    ],
+  },
+  {
+    name: 'Tools',
+    columns: 1,
+    skills: [
+      {
+        id: 'intellij',
+        name: 'IntelliJ IDEA',
+        use: 'The Java IDE that runs my agency systems while I work on them.',
+        proof: hris,
+      },
+      {
+        id: 'eclipse',
+        name: 'Eclipse',
+        use: 'The other Java IDE I know well.',
       },
       {
         id: 'visual-studio',
         name: 'Visual Studio',
         use: 'Where I write and debug C# for the game.',
         proof: { label: 'See it in Bathala', href: '#bathala' },
-      },
-      {
-        id: 'eclipse',
-        name: 'Eclipse',
-        use: 'One of the two Java IDEs I know well.',
-      },
-      {
-        id: 'intellij',
-        name: 'IntelliJ IDEA',
-        use: 'The other Java IDE I know well. It runs my agency systems while I work on them.',
-        proof: hris,
       },
       {
         id: 'maven',
@@ -239,50 +296,19 @@ export const stages: ShippingStage[] = [
     ],
   },
   {
-    name: 'Store',
-    skills: [
-      {
-        id: 'mysql',
-        name: 'MySQL',
-        use: 'Each system owns its own database, and every change to a table is a versioned migration.',
-        proof: documents,
-        stop: true,
-      },
-      {
-        id: 'mongodb',
-        name: 'MongoDB',
-        use: 'Features and fixes in a hotel management system.',
-        proof: fireclay,
-      },
-      {
-        id: 'room',
-        name: 'Room',
-        use: 'A database inside an Android app, so it works without a connection.',
-      },
-    ],
-  },
-  {
     name: 'Check',
+    columns: 2,
     skills: [
-      {
-        id: 'codex',
-        name: 'Codex',
-        use: 'Refines my plan before the build, then audits the logic, security and data after it.',
-        proof: hris,
-        stop: true,
-      },
-      {
-        id: 'antigravity',
-        name: 'Antigravity',
-        use: 'Audits the screens in a real browser. What it finds goes back to the builder.',
-        proof: recruitment,
-        stop: true,
-      },
       {
         id: 'testing',
         name: 'Testing',
         use: 'Automated tests run before anything merges into my agency systems.',
         proof: recruitment,
+      },
+      {
+        id: 'postman',
+        name: 'Postman',
+        use: 'I test every REST API with it.',
       },
       {
         id: 'code-reviews',
@@ -308,22 +334,23 @@ export const stages: ShippingStage[] = [
         use: 'Where we reviewed each other’s code at Fireclay.',
         proof: fireclay,
       },
-      {
-        id: 'postman',
-        name: 'Postman',
-        use: 'I test every REST API with it.',
-      },
     ],
   },
   {
     name: 'Run',
+    columns: 1,
     skills: [
       {
         id: 'google-cloud',
         name: 'Google Cloud',
         use: 'Where we deployed the services I worked on for a manufacturing client.',
         proof: fireclay,
-        stop: true,
+      },
+      {
+        id: 'aws',
+        name: 'AWS',
+        use: 'Where I’m certified. AI Practitioner covers machine learning and generative AI on AWS.',
+        proof: certificates,
       },
       {
         id: 'tomcat',
@@ -336,13 +363,6 @@ export const stages: ShippingStage[] = [
         name: 'Cron jobs',
         use: 'Scheduled jobs that pull and process all card transactions.',
         proof: cards,
-      },
-      {
-        id: 'aws',
-        name: 'AWS',
-        use: 'Where I’m certified. AI Practitioner covers machine learning and generative AI on AWS.',
-        proof: certificates,
-        stop: true,
       },
     ],
   },

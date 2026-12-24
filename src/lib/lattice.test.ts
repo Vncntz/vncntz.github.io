@@ -1,26 +1,29 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { stages } from '../data/shipping.ts'
-import { narrow, panes, wide } from './lattice.ts'
+import { groups } from '../data/shipping.ts'
+import { narrowSize, pane, wideRows } from './lattice.ts'
 
-test('every skill has a pane, on wide and narrow screens', () => {
-  for (const patterns of [wide, narrow]) {
-    assert.equal(patterns.length, stages.length)
-    patterns.forEach((pattern, stage) => {
-      assert.equal(panes(pattern).length, stages[stage]!.skills.length, stages[stage]!.name)
-      assert.equal(new Set(pattern.map((line) => line.length)).size, 1)
-    })
+test('every group fits the window, on wide and narrow screens', () => {
+  for (const { name, columns, skills } of groups) {
+    assert.ok(skills.length > 0, name)
+    assert.ok(skills.length <= columns * wideRows, name)
+    assert.ok(skills.length <= narrowSize * narrowSize, name)
   }
+  assert.equal(
+    groups.reduce((sum, { columns }) => sum + columns, 0),
+    12,
+  )
 })
 
-test('every stage has a stop, so scrolling reaches it', () => {
-  for (const stage of stages) assert.ok(stage.skills.some((skill) => skill.stop), stage.name)
+test('no skill is listed twice', () => {
+  const ids = groups.flatMap(({ skills }) => skills.map(({ id }) => id))
+  assert.equal(new Set(ids).size, ids.length)
 })
 
-test('panes are read left to right, then down', () => {
-  assert.deepEqual(panes(['.#', '##'], 3), [
+test('panes fill left to right, then down', () => {
+  assert.deepEqual([0, 1, 2].map((n) => pane(n, 2, 3)), [
+    [3, 0],
     [4, 0],
     [3, 1],
-    [4, 1],
   ])
 })

@@ -44,7 +44,7 @@ reel, but only when the project also has a `thumbnailUrl`.
 | Name, headline, intro, email, links | `src/data/profile.ts` |
 | Jobs and certifications | `src/data/experience.ts` |
 | AI workflow stages | `src/data/workflow.ts` |
-| Skills in "How I ship" | `src/data/shipping.ts`, and `src/lib/lattice.ts` for where they sit |
+| Skills in "How I ship" | `src/data/shipping.ts`, in groups of up to 9 |
 | Certificate pictures | `public/certificates/` |
 | Projects | `src/data/projects.ts` |
 | Colours | the top of `src/index.css` |
