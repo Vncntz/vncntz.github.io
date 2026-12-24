@@ -6,12 +6,21 @@
  *   2. Set              videoUrl: '/videos/bathala.mp4'
  *
  * videoUrl also accepts a direct link to an .mp4, or a YouTube or Vimeo link.
- * While it is empty, the card shows its artwork and a "Promo Reel Coming Soon" badge.
+ * While it is empty, the card shows a picture and a "Promo Reel Coming Soon" badge.
+ *
+ * To add a screenshot, put a 16:9 image in public/screenshots/ and list it under screenshots.
+ * The first one is also the card's picture. Only show sample data, never real people.
  */
 
 export type ProjectCategory = 'Enterprise & Web' | 'Indie Games'
 
 export const categories: ProjectCategory[] = ['Enterprise & Web', 'Indie Games']
+
+export interface Screenshot {
+  /** An image in public/screenshots/, or a full URL. */
+  src: string
+  caption: string
+}
 
 export interface Project {
   id: string
@@ -24,10 +33,14 @@ export interface Project {
   /** Leave empty to hide the button, for example while the repository is private. */
   githubUrl: string
   liveUrl: string
-  /** An image in public/thumbnails/, or a full URL. Replaces the built-in artwork. */
+  /** An image in public/thumbnails/, or a full URL. Fills the whole card. */
   thumbnailUrl: string
+  /** Real screens, shown one at a time when the card is opened. */
+  screenshots?: Screenshot[]
+  /** Shown after every caption, such as a note that the data is made up. */
+  screenshotNote?: string
   videoUrl: string
-  /** Built-in animated artwork, used when there is no thumbnail or video. */
+  /** Built-in animated artwork, used when there is no picture or video. */
   artwork: 'archipelago' | 'modules' | 'pipeline' | 'vault' | 'window'
   /** Set to true to take a card off the site without deleting it. */
   hidden?: boolean
@@ -57,6 +70,21 @@ export const projects: Project[] = [
     githubUrl: '',
     liveUrl: '',
     thumbnailUrl: '',
+    screenshots: [
+      {
+        src: '/screenshots/hris-payroll.webp',
+        caption: 'A computed payroll run, from gross to net pay for each worker.',
+      },
+      {
+        src: '/screenshots/hris-attendance.webp',
+        caption: 'Attendance for one client site, checked before the cutoff is locked.',
+      },
+      {
+        src: '/screenshots/hris-dashboard.webp',
+        caption: 'The dashboard opens on what still needs work today.',
+      },
+    ],
+    screenshotNote: 'All data shown is made up.',
     videoUrl: '',
     artwork: 'modules',
   },
@@ -71,6 +99,21 @@ export const projects: Project[] = [
     githubUrl: '',
     liveUrl: '',
     thumbnailUrl: '',
+    screenshots: [
+      {
+        src: '/screenshots/recruitment-pipeline.webp',
+        caption: 'The pipeline for one job order, from applied to pre-employment.',
+      },
+      {
+        src: '/screenshots/recruitment-dashboard.webp',
+        caption: 'Open job orders, hires this month and where every applicant stands.',
+      },
+      {
+        src: '/screenshots/recruitment-job-orders.webp',
+        caption: 'Client requests with seats filled, daily rate and target date.',
+      },
+    ],
+    screenshotNote: 'All data shown is made up.',
     videoUrl: '',
     artwork: 'pipeline',
   },
@@ -85,6 +128,21 @@ export const projects: Project[] = [
     githubUrl: '',
     liveUrl: '',
     thumbnailUrl: '',
+    screenshots: [
+      {
+        src: '/screenshots/documents-matrix.webp',
+        caption: 'Every worker against every required document.',
+      },
+      {
+        src: '/screenshots/documents-dashboard.webp',
+        caption: 'What expired, what expires soon and what is still missing.',
+      },
+      {
+        src: '/screenshots/documents-worker.webp',
+        caption: 'The checklist for one worker, with the date each document runs out.',
+      },
+    ],
+    screenshotNote: 'All data shown is made up.',
     videoUrl: '',
     artwork: 'vault',
   },

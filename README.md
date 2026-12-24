@@ -28,6 +28,12 @@ but have no hover preview, so add a `thumbnailUrl` too.
 
 GitHub refuses files over 100 MB, the website upload stops at 25 MB, and a Pages site can be 1 GB in total.
 
+## Add a project screenshot
+
+Put a 16:9 image in `public/screenshots/` and list it under `screenshots` for that project in
+[`src/data/projects.ts`](src/data/projects.ts). The first one is the card's picture, and all of them show when the card
+is opened. This site is public, so only use screens with made-up data.
+
 ## Change the words
 
 | What | File |

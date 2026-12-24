@@ -20,10 +20,11 @@ interface ProjectMediaProps {
   active: boolean
 }
 
-/** The picture on a card: the video's silent preview, else the thumbnail, else drawn artwork. */
+/** The picture on a card: the video's silent preview, else the thumbnail, a screenshot, or drawn artwork. */
 export function ProjectMedia({ project, active }: ProjectMediaProps) {
   const video = resolveVideo(project.videoUrl)
   const thumbnail = project.thumbnailUrl && resolveAsset(project.thumbnailUrl)
+  const screenshot = project.screenshots?.[0]
   const [failed, setFailed] = useState(false)
   const Artwork = artwork[project.artwork]
 
@@ -40,7 +41,24 @@ export function ProjectMedia({ project, active }: ProjectMediaProps) {
       />
     )
   }
+  if (screenshot) return <AppWindow src={resolveAsset(screenshot.src)} active={active} />
   return <Artwork active={active} />
+}
+
+/** An app screen set into the card like an open window, large enough to read, running off the far corner. */
+function AppWindow({ src, active }: { src: string; active: boolean }) {
+  return (
+    <span className="absolute inset-0 block bg-[radial-gradient(120%_90%_at_15%_0%,#34363f,#17181c_70%)]">
+      <img
+        src={src}
+        alt=""
+        loading="lazy"
+        width={1920}
+        height={1080}
+        className={`absolute top-[11%] left-[8%] h-auto w-[136%] max-w-none rounded-tl-xl shadow-[0_0_0_1px_rgb(255_255_255/0.14),0_30px_80px_rgb(0_0_0/0.55)] transition-transform duration-700 ease-out ${active ? '-translate-x-[3%] -translate-y-[2%]' : ''}`}
+      />
+    </span>
+  )
 }
 
 function SilentPreview({

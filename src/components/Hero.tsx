@@ -65,7 +65,7 @@ export function Hero() {
       onPointerMove={onPointerMove}
       className={still ? 'relative' : 'relative h-[230svh]'}
     >
-      <div className={still ? 'py-32' : 'sticky top-0 h-svh overflow-hidden'}>
+      <div className={still ? 'overflow-x-clip py-32' : 'sticky top-0 h-svh overflow-hidden'}>
         <motion.div
           ref={text}
           className={`shell z-10 text-center ${still ? 'relative mb-20' : 'absolute inset-x-0 top-[clamp(5.75rem,14.5svh,10.5rem)] origin-top'}`}
