@@ -4,6 +4,7 @@ import { useId, useRef, useState } from 'react'
 import { roles, type Role } from '../data/experience'
 import { follow, settle, snappy } from '../lib/motion'
 import { Certificates } from './Certificates'
+import { SpinBadge } from './SpinBadge'
 
 export function Experience() {
   const list = useRef<HTMLOListElement>(null)
@@ -48,7 +49,7 @@ function RoleItem({ role }: { role: Role }) {
       />
 
       <motion.article
-        className={`overflow-hidden rounded-[1.75rem] transition-colors ${
+        className={`relative overflow-hidden rounded-[1.75rem] transition-colors ${
           role.current || open ? 'bg-raised shadow-[inset_0_0_0_1px_var(--line)]' : 'hover:bg-raised/60'
         }`}
         initial={{ opacity: 0, y: 44 }}
@@ -56,13 +57,25 @@ function RoleItem({ role }: { role: Role }) {
         viewport={{ once: true, margin: '0px 0px -12% 0px' }}
         transition={settle}
       >
+        {/* Beside the button and not inside it, because a badge is a button too. */}
+        <ul
+          aria-label="Company badges"
+          className="flex gap-3 px-6 pt-6 sm:px-8 sm:pt-8 lg:absolute lg:top-19 lg:left-8 lg:z-10 lg:p-0"
+        >
+          {role.badges.map((badge) => (
+            <li key={badge.name}>
+              <SpinBadge badge={badge} />
+            </li>
+          ))}
+        </ul>
+
         <h3>
           <button
             type="button"
             aria-expanded={open}
             aria-controls={panel}
             onClick={() => setOpen((value) => !value)}
-            className="grid w-full grid-cols-[1fr_auto] items-start gap-x-5 rounded-[1.75rem] p-6 text-left font-sans font-normal -outline-offset-2 sm:p-8 lg:grid-cols-[11rem_1fr_auto]"
+            className="grid w-full grid-cols-[1fr_auto] items-start gap-x-5 rounded-[1.75rem] p-6 text-left font-sans font-normal -outline-offset-2 max-lg:pt-4 sm:p-8 sm:max-lg:pt-5 lg:min-h-46 lg:grid-cols-[11rem_1fr_auto]"
           >
             <span className="text-[0.9375rem] text-ink-2 max-lg:col-start-1 max-lg:mb-2 lg:pt-1.5">{role.dates}</span>
             <span className="max-lg:col-start-1">

@@ -3,6 +3,19 @@ export interface RoleDetail {
   text: string
 }
 
+/** A company's logo on a coin that visitors can spin. */
+export interface Badge {
+  /** Names the coin for screen readers. */
+  name: string
+  /** An image in public/logos/, or a full URL. */
+  logoUrl: string
+  /** How much of the coin's width the logo takes, from 0 to 1. */
+  logoWidth: number
+  background: string
+  /** Two short lines on the other side. */
+  back: { background: string; lines: [string, string] }
+}
+
 export interface Role {
   id: string
   title: string
@@ -10,12 +23,21 @@ export interface Role {
   context?: string
   dates: string
   current?: boolean
+  badges: Badge[]
   /** Always visible. */
   summary: string
   /** Shown when the role is opened. */
   details: RoleDetail[]
   stack: string[]
 }
+
+const fireclay = (from: string, to: string): Badge => ({
+  name: 'Fireclay',
+  logoUrl: '/logos/fireclay.webp',
+  logoWidth: 0.68,
+  background: '#ffffff',
+  back: { background: '#005bdc', lines: [from, to] },
+})
 
 export const roles: Role[] = [
   {
@@ -25,6 +47,22 @@ export const roles: Role[] = [
     context: 'Deployed to GCash / Mynt, Cards project',
     dates: 'Dec 2025 – Present',
     current: true,
+    badges: [
+      {
+        name: 'NCS',
+        logoUrl: '/logos/ncs.webp',
+        logoWidth: 0.78,
+        background: '#ffffff',
+        back: { background: '#00205b', lines: ['Since', 'Dec 2025'] },
+      },
+      {
+        name: 'GCash',
+        logoUrl: '/logos/gcash.webp',
+        logoWidth: 1,
+        background: '#007cff',
+        back: { background: '#002cb8', lines: ['Cards', 'project'] },
+      },
+    ],
     summary:
       'Enterprise backend development in Java and Spring Boot, including multi-service Cards Management System (CMS) migration work for GCash / Mynt.',
     details: [
@@ -52,6 +90,7 @@ export const roles: Role[] = [
     title: 'Software Design Engineer',
     company: 'Fireclay Corporation',
     dates: 'Sep 2024 – Dec 2025',
+    badges: [fireclay('Sep 2024', 'Dec 2025')],
     summary:
       'ERP modules, a desktop inventory system and Kotlin mobile apps for a manufacturing client, deployed on Google Cloud.',
     details: [
@@ -87,6 +126,7 @@ export const roles: Role[] = [
     title: 'Software Development Intern',
     company: 'Fireclay Corporation',
     dates: 'Mar 2024 – Jun 2024',
+    badges: [fireclay('Mar 2024', 'Jun 2024')],
     summary: 'An HR portal prototype for employee records and HR workflows.',
     details: [
       {

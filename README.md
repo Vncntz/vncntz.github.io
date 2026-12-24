@@ -44,6 +44,7 @@ thumbnail or the first screenshot.
 |---|---|
 | Name, headline, intro, email, links | `src/data/profile.ts` |
 | Jobs and certifications | `src/data/experience.ts` |
+| Company badges | `badges` on each job in `src/data/experience.ts`, with the logo in `public/logos/` |
 | AI workflow stages | `src/data/workflow.ts` |
 | Skills in "How I ship" | `src/data/shipping.ts`, in groups of up to 9 |
 | Answers in the "Ask me" chat | `src/data/answers.ts`. `asks` holds the words a visitor may use. Jobs, skills, projects and certificates are added from the files above |

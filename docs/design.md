@@ -15,7 +15,8 @@ Two objects carry the page, and both come from the work itself.
 
 ## Colour
 
-Monochrome plus light. No accent hue competes with the project posters.
+Monochrome plus light. No accent hue competes with the project posters. Company badges and tool icons keep their own
+colours.
 
 | Token | Dark | Light | Use |
 |---|---|---|---|
@@ -39,7 +40,7 @@ video controls and the modal backdrop. Panels in the page flow are solid.
 
 - Scroll-linked: the progress bar, the hero card, the experience rail, the workflow stack, the lamp behind the skills, project
   posters, the closing window. These follow the scrollbar and stop when it stops.
-- Springs: anything that answers a tap or click (`src/lib/motion.ts`).
+- Springs: anything that answers a tap or click (`src/lib/motion.ts`). Company badges spin with the flick and stop on a face.
 - Only `transform` and `opacity` animate on scroll. Canvas art redraws on change, at pixel-art frame
   rates, and only while on screen.
 - `prefers-reduced-motion`: pinned sections unpin, the workflow becomes plain tabs, art holds still.
