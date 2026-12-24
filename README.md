@@ -35,6 +35,7 @@ GitHub refuses files over 100 MB, the website upload stops at 25 MB, and a Pages
 | Name, headline, intro, email, links | `src/data/profile.ts` |
 | Jobs and certifications | `src/data/experience.ts` |
 | AI workflow stages | `src/data/workflow.ts` |
+| Tools in "How I ship" | `src/data/shipping.ts` |
 | Projects | `src/data/projects.ts` |
 | Colours | the top of `src/index.css` |
 

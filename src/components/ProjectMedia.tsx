@@ -4,8 +4,15 @@ import { resolveAsset, resolveVideo } from '../lib/media'
 import { Archipelago } from './artwork/Archipelago'
 import { LitWindow } from './artwork/LitWindow'
 import { Modules } from './artwork/Modules'
+import { documents, recruitment, staffing } from './artwork/modules.scenes'
 
-const artwork = { archipelago: Archipelago, modules: Modules, window: LitWindow }
+const artwork = {
+  archipelago: Archipelago,
+  modules: (props: { active: boolean }) => <Modules scene={staffing} {...props} />,
+  pipeline: (props: { active: boolean }) => <Modules scene={recruitment} {...props} />,
+  vault: (props: { active: boolean }) => <Modules scene={documents} {...props} />,
+  window: LitWindow,
+}
 
 interface ProjectMediaProps {
   project: Project

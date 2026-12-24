@@ -1,9 +1,10 @@
 import { motion, type Transition } from 'motion/react'
-import type { ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
+import type { Block, Palette, Scene } from './modules.scenes'
 
 /*
- * Isometric blocks for the staffing HRIS: separate modules on one base, with
- * people moving along the tracks between them.
+ * Isometric blocks for the agency systems: separate modules on one base, with people
+ * or documents moving along the tracks between them. The layouts are in modules.scenes.ts.
  */
 
 const UNIT = 46
@@ -14,36 +15,6 @@ const SIN = Math.sin(Math.PI / 6) * UNIT
 const iso = (x: number, y: number, z = 0): [number, number] => [(x - y) * COS, (x + y) * SIN - z * UNIT]
 const points = (...corners: [number, number][]) => corners.map((c) => c.map((n) => n.toFixed(1)).join(',')).join(' ')
 
-interface Block {
-  x: number
-  y: number
-  w: number
-  d: number
-  h: number
-  accent?: boolean
-  face: 'people' | 'calendar' | 'bars' | 'list' | 'approve'
-}
-
-const blocks: Block[] = [
-  { x: 0, y: 0, w: 2, d: 2, h: 0.9, face: 'bars' },
-  { x: 3, y: 0, w: 2, d: 2, h: 0.55, face: 'calendar' },
-  { x: 0, y: 3, w: 2, d: 2, h: 0.55, face: 'list' },
-  { x: 3, y: 3, w: 2, d: 2, h: 1.3, face: 'people', accent: true },
-  { x: 6, y: 1.5, w: 2, d: 2, h: 0.7, face: 'approve' },
-  { x: 1.5, y: 6, w: 2, d: 2, h: 0.8, face: 'calendar' },
-]
-
-/** Tracks between modules, as grid points on the base. */
-const tracks: [number, number][][] = [
-  [[5.1, 4], [5.5, 4], [5.5, 2.5], [6, 2.5]],
-  [[4, 5.1], [4, 7], [3.5, 7]],
-  [[4, 3], [4, 2]],
-  [[3, 4], [2, 4]],
-]
-
-/** People walk only the first two. The others run behind the tall block. */
-const walks = [tracks[0]!, tracks[1]!, tracks[0]!, tracks[1]!]
-
 const wave = (order: number): Transition => ({
   duration: 3.2,
   delay: order * 0.22,
@@ -51,22 +22,24 @@ const wave = (order: number): Transition => ({
   ease: 'easeInOut',
 })
 
-export function Modules({ active }: { active: boolean }) {
+export function Modules({ scene, active }: { scene: Scene; active: boolean }) {
+  const { blocks, tracks, walks, traveller, palette } = scene
+  const id = useId()
   const order = [...blocks].sort((a, b) => a.x + a.y - b.x - b.y)
 
   return (
     <svg viewBox="-330 -150 660 371" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="size-full">
       <defs>
-        <linearGradient id="mod-floor" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={`${id}-floor`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#f3f6f9" />
           <stop offset="1" stopColor="#c3cfdb" />
         </linearGradient>
-        <linearGradient id="mod-shade" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={`${id}-shade`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#50657d" stopOpacity="0.34" />
           <stop offset="1" stopColor="#50657d" stopOpacity="0" />
         </linearGradient>
       </defs>
-      <rect x="-700" y="-400" width="1400" height="900" fill="url(#mod-floor)" />
+      <rect x="-700" y="-400" width="1400" height="900" fill={`url(#${id}-floor)`} />
 
       <g transform="translate(-8 -96)">
         {/* Base plate */}
@@ -86,7 +59,7 @@ export function Modules({ active }: { active: boolean }) {
             key={n}
             points={points(...track.map(([x, y]) => iso(x, y)))}
             fill="none"
-            stroke="#1d4f91"
+            stroke={palette.mark}
             strokeOpacity="0.32"
             strokeWidth="7"
             strokeLinejoin="round"
@@ -95,17 +68,20 @@ export function Modules({ active }: { active: boolean }) {
 
         {order.map((block, n) => (
           <g key={n}>
-            <Shadow block={block} />
+            <Shadow block={block} fill={`url(#${id}-shade)`} />
             <motion.g
               initial={false}
               animate={active ? { y: [0, block.accent ? -14 : -9, 0] } : { y: 0 }}
               transition={active ? wave(n) : { duration: 0.5 }}
             >
-              <BlockShape block={block} />
+              <BlockShape block={block} palette={palette} />
             </motion.g>
           </g>
         ))}
-        {active && walks.map((track, n) => <Person key={n} track={track} delay={n * 0.8} />)}
+        {active &&
+          walks.map((n, order) => (
+            <Traveller key={order} kind={traveller} track={tracks[n]!} delay={order * 0.8} palette={palette} />
+          ))}
       </g>
     </svg>
   )
@@ -115,21 +91,21 @@ function segment(a: [number, number], b: [number, number]) {
   return { x1: a[0], y1: a[1], x2: b[0], y2: b[1] }
 }
 
-function Shadow({ block: { x, y, w, d, h } }: { block: Block }) {
+function Shadow({ block: { x, y, w, d, h }, fill }: { block: Block; fill: string }) {
   const s = 0.35 + h * 0.75
   return (
     <polygon
       points={points(iso(x, y + d), iso(x + w, y + d), iso(x + w, y), iso(x + w + s, y + s * 0.4), iso(x + w + s, y + d + s * 0.4), iso(x + s, y + d + s * 0.4))}
-      fill="url(#mod-shade)"
+      fill={fill}
     />
   )
 }
 
-function BlockShape({ block: { x, y, w, d, h, accent, face } }: { block: Block }) {
-  const top = accent ? '#2a66b4' : '#ffffff'
-  const left = accent ? '#1b4a88' : '#d3dde7'
-  const right = accent ? '#123763' : '#adbccb'
-  const mark = accent ? '#ffffff' : '#1d4f91'
+function BlockShape({ block: { x, y, w, d, h, accent, face }, palette }: { block: Block; palette: Palette }) {
+  const top = accent ? palette.top : '#ffffff'
+  const left = accent ? palette.left : '#d3dde7'
+  const right = accent ? palette.right : '#adbccb'
+  const mark = accent ? '#ffffff' : palette.mark
 
   // Lets the face be drawn flat, in a 0 to 100 square, and laid onto the top.
   const [ox, oy] = iso(x, y, h)
@@ -147,7 +123,7 @@ function BlockShape({ block: { x, y, w, d, h, accent, face } }: { block: Block }
         strokeOpacity={accent ? 0.45 : 0.9}
         strokeWidth="1.5"
       />
-      <g transform={lay} fill={mark}>
+      <g transform={lay} fill={mark} color={mark}>
         {faces[face]}
       </g>
     </g>
@@ -200,10 +176,31 @@ const faces: Record<Block['face'], ReactNode> = {
       ))}
     </>
   ),
-  approve: <path d="M24 52 43 70 78 30" fill="none" stroke="#1d4f91" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" />,
+  document: (
+    <>
+      <path d="M28 12h32l16 16v60H28z" opacity="0.2" />
+      {[42, 54, 66].map((y, row) => (
+        <rect key={y} x="37" y={y} width={row === 2 ? 18 : 30} height="6" rx="3" opacity="0.8" />
+      ))}
+    </>
+  ),
+  lock: (
+    <>
+      <path d="M34 48V36a16 16 0 0 1 32 0v12" fill="none" stroke="currentColor" strokeWidth="9" />
+      <rect x="24" y="46" width="52" height="38" rx="7" />
+    </>
+  ),
+  approve: <path d="M24 52 43 70 78 30" fill="none" stroke="currentColor" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" />,
 }
 
-function Person({ track, delay }: { track: [number, number][]; delay: number }) {
+interface TravellerProps {
+  kind: Scene['traveller']
+  track: [number, number][]
+  delay: number
+  palette: Palette
+}
+
+function Traveller({ kind, track, delay, palette }: TravellerProps) {
   const stops = track.map(([x, y]) => iso(x, y))
   return (
     <motion.g
@@ -215,9 +212,18 @@ function Person({ track, delay }: { track: [number, number][]; delay: number }) 
       }}
       transition={{ duration: 2.6, delay, repeat: Infinity, repeatDelay: 0.6, ease: 'easeInOut' }}
     >
-      <ellipse cx="0" cy="1" rx="8" ry="4" fill="#123763" opacity="0.25" />
-      <path d="M-6 0a6 7 0 0 1 12 0z" fill="#1d4f91" />
-      <circle cx="0" cy="-10" r="4.6" fill="#1d4f91" />
+      <ellipse cx="0" cy="1" rx="8" ry="4" fill={palette.right} opacity="0.25" />
+      {kind === 'person' ? (
+        <g fill={palette.mark}>
+          <path d="M-6 0a6 7 0 0 1 12 0z" />
+          <circle cx="0" cy="-10" r="4.6" />
+        </g>
+      ) : (
+        <g>
+          <path d="M-7-20h9l5 5V0H-7z" fill="#ffffff" stroke={palette.mark} strokeWidth="1.4" strokeLinejoin="round" />
+          <path d="M-4-11h8M-4-7h8M-4-3h5" stroke={palette.mark} strokeWidth="1.3" />
+        </g>
+      )}
     </motion.g>
   )
 }

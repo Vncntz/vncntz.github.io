@@ -11,7 +11,7 @@ Two objects carry the page, and both come from the work itself.
   the same operations he builds (lock, PIN, link, pre-authorise).
 - **Capiz.** The Philippines' own translucent glass: thin shell panes in a square lattice. It is the
   local answer to "Liquid Glass", and the only decorative material on the site. It is inlaid in the
-  card, fills the placeholder project, and becomes the lit window that closes the page.
+  card, holds the tools in "How I ship", and becomes the lit window that closes the page.
 
 ## Colour
 
@@ -37,7 +37,7 @@ video controls and the modal backdrop. Panels in the page flow are solid.
 
 ## Motion
 
-- Scroll-linked: the progress bar, the hero card, the experience rail, the workflow stack, project
+- Scroll-linked: the progress bar, the hero card, the experience rail, the workflow stack, the lamp behind the tools, project
   posters, the closing window. These follow the scrollbar and stop when it stops.
 - Springs: anything that answers a tap or click (`src/lib/motion.ts`).
 - Only `transform` and `opacity` animate on scroll. Canvas art redraws on change, at pixel-art frame

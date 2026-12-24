@@ -46,7 +46,7 @@ function RoleItem({ role }: { role: Role }) {
   const panel = useId()
 
   return (
-    <li className="relative">
+    <li id={role.id} className="relative scroll-mt-24">
       <motion.span
         aria-hidden="true"
         className="absolute top-9 -left-7 size-3 rounded-full ring-[6px] ring-bg sm:-left-12 sm:size-5"

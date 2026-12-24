@@ -51,12 +51,13 @@ export function ProjectCard({ project, wide, settled, onOpen, ref }: ProjectCard
   return (
     <motion.li
       ref={ref}
+      id={project.id}
       layout
       initial={{ opacity: 0, scale: 0.94 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.94 }}
       transition={settle}
-      className={wide ? 'md:col-span-2' : ''}
+      className={`scroll-mt-24 ${wide ? 'md:col-span-2' : ''}`}
       onPointerEnter={() => setHovered(true)}
       onPointerLeave={() => setHovered(false)}
     >
@@ -81,6 +82,12 @@ export function ProjectCard({ project, wide, settled, onOpen, ref }: ProjectCard
       <div className={`mt-6 grid gap-x-12 gap-y-4 ${wide ? 'md:grid-cols-[1fr_auto] md:items-end' : ''}`}>
         <div>
           <h3 className="text-[clamp(1.5rem,2.6vw,2rem)] leading-tight tracking-[-0.03em]">{project.title}</h3>
+          {project.status && (
+            <p className="mt-1.5 flex items-center gap-2 text-[0.9375rem] font-medium text-lit">
+              <span aria-hidden="true" className="size-2 rounded-full bg-lit" />
+              {project.status}
+            </p>
+          )}
           <p className="mt-2 max-w-[36rem] text-ink-2">{project.tagline}</p>
         </div>
         {(project.techStack.length > 0 || project.githubUrl || project.liveUrl) && (

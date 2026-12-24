@@ -18,6 +18,8 @@ export interface Project {
   title: string
   tagline: string
   category: ProjectCategory
+  /** A short note under the title, such as "In progress". Leave it out when finished. */
+  status?: string
   techStack: string[]
   /** Leave empty to hide the button, for example while the repository is private. */
   githubUrl: string
@@ -26,7 +28,7 @@ export interface Project {
   thumbnailUrl: string
   videoUrl: string
   /** Built-in animated artwork, used when there is no thumbnail or video. */
-  artwork: 'archipelago' | 'modules' | 'window'
+  artwork: 'archipelago' | 'modules' | 'pipeline' | 'vault' | 'window'
   /** Set to true to take a card off the site without deleting it. */
   hidden?: boolean
 }
@@ -50,6 +52,7 @@ export const projects: Project[] = [
     title: 'Modular Staffing HRIS',
     tagline: 'A fullstack human resource information system built for manpower and staffing agencies.',
     category: 'Enterprise & Web',
+    status: 'In progress',
     techStack: ['Java 25', 'Spring Boot', 'Vaadin', 'MySQL'],
     githubUrl: '',
     liveUrl: '',
@@ -57,7 +60,35 @@ export const projects: Project[] = [
     videoUrl: '',
     artwork: 'modules',
   },
-  // Template: copy this block for a new project, or set hidden to true until you need it.
+  {
+    id: 'recruitment',
+    title: 'Recruitment Management System',
+    tagline:
+      'Follows a worker from job order to interview, offer and requirements, then hands the hire to the HRIS so nobody types it twice.',
+    category: 'Enterprise & Web',
+    status: 'In progress',
+    techStack: ['Java 25', 'Spring Boot', 'Vaadin', 'MySQL'],
+    githubUrl: '',
+    liveUrl: '',
+    thumbnailUrl: '',
+    videoUrl: '',
+    artwork: 'pipeline',
+  },
+  {
+    id: 'documents',
+    title: 'Document Monitoring System',
+    tagline:
+      'An encrypted vault for clearances, medicals and contracts. It knows what each worker still needs and warns before a document expires.',
+    category: 'Enterprise & Web',
+    status: 'In progress',
+    techStack: ['Java 25', 'Spring Boot', 'Vaadin', 'MySQL'],
+    githubUrl: '',
+    liveUrl: '',
+    thumbnailUrl: '',
+    videoUrl: '',
+    artwork: 'vault',
+  },
+  // Template: copy this block for a new project, and set hidden to false to show it.
   {
     id: 'next-build',
     title: 'Next build',
@@ -69,6 +100,6 @@ export const projects: Project[] = [
     thumbnailUrl: '',
     videoUrl: '',
     artwork: 'window',
-    hidden: false,
+    hidden: true,
   },
 ]

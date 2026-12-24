@@ -13,6 +13,7 @@ export const profile = {
 export const sections = [
   { id: 'experience', label: 'Experience' },
   { id: 'workflow', label: 'AI workflow' },
+  { id: 'shipping', label: 'How I ship' },
   { id: 'projects', label: 'Projects' },
   { id: 'contact', label: 'Contact' },
 ] as const
