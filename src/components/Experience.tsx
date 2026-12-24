@@ -1,8 +1,9 @@
-import { BadgeCheck, Plus } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'motion/react'
 import { useId, useRef, useState } from 'react'
-import { credentials, roles, type Role } from '../data/experience'
+import { roles, type Role } from '../data/experience'
 import { follow, settle, snappy } from '../lib/motion'
+import { Certificates } from './Certificates'
 
 export function Experience() {
   const list = useRef<HTMLOListElement>(null)
@@ -15,17 +16,7 @@ export function Experience() {
       <div className="shell">
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-10">
           <h2 className="title-section">Experience</h2>
-          <ul className="flex flex-wrap gap-x-10 gap-y-5" aria-label="Certifications">
-            {credentials.map((credential) => (
-              <li key={credential.title} className="flex items-center gap-3">
-                <BadgeCheck className="size-9 shrink-0" strokeWidth={1.4} aria-hidden="true" />
-                <div className="leading-snug">
-                  <div className="font-medium">{credential.title}</div>
-                  <div className="text-[0.9375rem] text-ink-2">{credential.detail}</div>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <Certificates />
         </div>
 
         <ol ref={list} className="relative mt-14 space-y-4 pl-7 sm:mt-20 sm:pl-12">

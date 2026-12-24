@@ -102,7 +102,34 @@ export const roles: Role[] = [
   },
 ]
 
-export const credentials = [
-  { title: 'Claude Certified Developer', detail: 'Foundations' },
-  { title: 'AWS Certified AI Practitioner', detail: 'Amazon Web Services' },
+export interface Credential {
+  title: string
+  detail: string
+  issued: string
+  expires: string
+  /** A picture of the certificate in public/certificates/. */
+  imageUrl: string
+  verify: { label: string; href: string }
+}
+
+export const credentials: Credential[] = [
+  {
+    title: 'Claude Certified Developer',
+    detail: 'Foundations',
+    issued: 'December 2026',
+    expires: 'December 2027',
+    imageUrl: '/certificates/claude-certified-developer.webp',
+    verify: {
+      label: 'Verify on Credly',
+      href: 'https://www.credly.com/badges/22a21aa1-65e1-4285-b2f6-b2567d4ca6b1',
+    },
+  },
+  {
+    title: 'AWS Certified AI Practitioner',
+    detail: 'Amazon Web Services',
+    issued: 'December 2026',
+    expires: 'December 2029',
+    imageUrl: '/certificates/aws-certified-ai-practitioner.webp',
+    verify: { label: 'Verify with AWS', href: 'https://aws.amazon.com/verification' },
+  },
 ]
