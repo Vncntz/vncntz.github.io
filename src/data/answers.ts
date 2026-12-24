@@ -18,6 +18,12 @@ const linkedIn = { label: 'LinkedIn', href: profile.linkedin }
 const shown = projects.filter((project) => !project.hidden)
 const [current] = roles
 
+const withReel = shown.filter((project) => project.videoUrl)
+const reels =
+  withReel.length === 0
+    ? 'Promo videos are still to come.'
+    : `Promo ${withReel.length > 1 ? 'videos' : 'video'} so far: ${list(withReel.map((project) => project.title))}.`
+
 /** A group's name on the page is one short word. Here it needs a clearer title. */
 const groupTitles: Record<string, string> = {
   Plan: 'Planning',
@@ -158,7 +164,7 @@ const written: Answer[] = [
     id: 'demo',
     title: 'Seeing the projects',
     asks: 'demo video videos watch screenshots pictures try play reel trailer',
-    text: 'Open a project to see its screens. Bathala has a short clip too. Promo videos are still to come.',
+    text: `Open a project to see its screens. ${reels}`,
     links: [{ label: 'See the projects', href: '#projects' }],
   },
   {

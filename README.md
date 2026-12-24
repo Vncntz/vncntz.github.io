@@ -23,6 +23,7 @@ If that happens, change the setting, then open **Actions > Deploy to GitHub Page
 4. Commit and push.
 
 The card then plays the video silently on hover (or when it is on screen, on a phone), and a click opens it with sound.
+For a long video, also add a short `clipUrl` (see below), so the card does not have to load all of it.
 `videoUrl` also takes a YouTube or Vimeo link, which is the better choice for anything long. Those open in the pop-up
 but have no hover preview, so add a `thumbnailUrl` too.
 
@@ -34,8 +35,8 @@ Put a 16:9 image in `public/screenshots/` and list it under `screenshots` for th
 [`src/data/projects.ts`](src/data/projects.ts). The first one is the card's picture, and all of them show when the card
 is opened. This site is public, so only use screens with made-up data.
 
-A short silent clip goes in `public/clips/` and is set as `clipUrl`. The card plays it on hover until there is a promo
-reel, but only when the project also has a `thumbnailUrl`.
+A short silent clip goes in `public/clips/` and is set as `clipUrl`. The card plays it on hover, over the
+thumbnail or the first screenshot.
 
 ## Change the words
 

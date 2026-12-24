@@ -20,7 +20,10 @@ interface ProjectMediaProps {
   active: boolean
 }
 
-/** The picture on a card: the video's silent preview, else the thumbnail, a screenshot, or drawn artwork. */
+/**
+ * The picture on a card: a thumbnail or screenshot, with the short clip over it while active. A reel with no clip of
+ * its own is its own preview. Without any of these, the card is drawn.
+ */
 export function ProjectMedia({ project, active }: ProjectMediaProps) {
   const video = resolveVideo(project.videoUrl)
   const thumbnail = project.thumbnailUrl && resolveAsset(project.thumbnailUrl)
@@ -28,24 +31,26 @@ export function ProjectMedia({ project, active }: ProjectMediaProps) {
   const [failed, setFailed] = useState(false)
   const Artwork = artwork[project.artwork]
 
-  if (video?.kind === 'file' && !failed) {
+  if (video?.kind === 'file' && !project.clipUrl && !failed) {
     return <SilentPreview src={video.src} poster={thumbnail} active={active} onError={() => setFailed(true)} />
   }
-  if (thumbnail) {
-    return (
-      <>
+  return (
+    <>
+      {thumbnail ? (
         <img
           src={thumbnail}
           alt=""
           loading="lazy"
           className={`size-full object-cover transition-transform duration-700 ease-out ${active ? 'scale-[1.04]' : ''}`}
         />
-        {project.clipUrl && <Clip src={resolveAsset(project.clipUrl)} active={active} />}
-      </>
-    )
-  }
-  if (screenshot) return <AppWindow src={resolveAsset(screenshot.src)} active={active} />
-  return <Artwork active={active} />
+      ) : screenshot ? (
+        <AppWindow src={resolveAsset(screenshot.src)} active={active} />
+      ) : (
+        <Artwork active={active} />
+      )}
+      {project.clipUrl && <Clip src={resolveAsset(project.clipUrl)} active={active} />}
+    </>
+  )
 }
 
 /** An app screen set into the card like an open window, large enough to read, running off the far corner. */
@@ -64,7 +69,7 @@ function AppWindow({ src, active }: { src: string; active: boolean }) {
   )
 }
 
-/** Fades in over the thumbnail while the card is active. Nothing is downloaded before that. */
+/** Fades in over the picture while the card is active. Nothing is downloaded before that. */
 function Clip({ src, active }: { src: string; active: boolean }) {
   const ref = useRef<HTMLVideoElement>(null)
   const [playing, setPlaying] = useState(false)
@@ -73,7 +78,7 @@ function Clip({ src, active }: { src: string; active: boolean }) {
     const video = ref.current
     if (!video) return
     if (active) {
-      // play() rejects when the browser blocks it or the pointer leaves first. The thumbnail stays.
+      // play() rejects when the browser blocks it or the pointer leaves first. The picture stays.
       video.play().catch(() => {})
     } else {
       video.pause()

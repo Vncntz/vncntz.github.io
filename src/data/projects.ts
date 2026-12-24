@@ -40,7 +40,7 @@ export interface Project {
   /** Shown after every caption, such as a note that the data is made up. */
   screenshotNote?: string
   videoUrl: string
-  /** A short silent clip in public/clips/. The card plays it on hover until there is a promo reel. */
+  /** A short silent clip in public/clips/. The card plays it on hover, so nobody downloads the whole reel there. */
   clipUrl?: string
   /** Built-in animated artwork, used when there is no picture or video. */
   artwork: 'archipelago' | 'modules' | 'pipeline' | 'vault' | 'window'
@@ -165,7 +165,8 @@ export const projects: Project[] = [
       },
     ],
     screenshotNote: 'All data shown is made up.',
-    videoUrl: '',
+    videoUrl: '/videos/documents.mp4',
+    clipUrl: '/clips/documents.mp4',
     artwork: 'vault',
   },
   // Template: copy this block for a new project, and set hidden to false to show it.

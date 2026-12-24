@@ -116,7 +116,7 @@ function Strip({ project, screenshots, hasVideo, shown, onShow }: StripProps) {
       </div>
       <p className="min-w-0 flex-1 basis-56 text-[0.9375rem] leading-snug text-white/72" aria-live="polite">
         {shown?.caption}
-        {shown && project.screenshotNote && <span className="block text-white/55">{project.screenshotNote}</span>}
+        {project.screenshotNote && <span className="block text-white/55">{project.screenshotNote}</span>}
       </p>
       {!hasVideo && (
         <p className="rounded-full px-4 py-2 text-[0.9375rem] font-medium whitespace-nowrap shadow-[inset_0_0_0_1px_rgb(255_255_255/0.2)]">
