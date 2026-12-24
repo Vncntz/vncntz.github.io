@@ -73,7 +73,8 @@ export function Contact() {
         />
       </div>
 
-      <div className="relative z-10 bg-[#050506] py-6">
+      {/* The space below keeps these links clear of the Ask button. */}
+      <div className="relative z-10 bg-[#050506] pt-6 pb-22">
         <div className="shell flex flex-wrap justify-between gap-x-8 gap-y-1 text-[0.9375rem] text-ink-3">
           <span>
             © {new Date().getFullYear()} {profile.name}

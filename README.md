@@ -45,6 +45,7 @@ reel, but only when the project also has a `thumbnailUrl`.
 | Jobs and certifications | `src/data/experience.ts` |
 | AI workflow stages | `src/data/workflow.ts` |
 | Skills in "How I ship" | `src/data/shipping.ts`, in groups of up to 9 |
+| Answers in the "Ask me" chat | `src/data/answers.ts`. `asks` holds the words a visitor may use. Jobs, skills, projects and certificates are added from the files above |
 | Certificate pictures | `public/certificates/` |
 | Projects | `src/data/projects.ts` |
 | Colours | the top of `src/index.css` |

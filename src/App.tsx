@@ -1,4 +1,5 @@
 import { MotionConfig } from 'motion/react'
+import { Ask } from './components/Ask'
 import { Contact } from './components/Contact'
 import { Experience } from './components/Experience'
 import { Hero } from './components/Hero'
@@ -21,6 +22,7 @@ export function App() {
         <Projects />
       </main>
       <Contact />
+      <Ask />
     </MotionConfig>
   )
 }
