@@ -19,11 +19,13 @@ export interface ShippingStage {
 }
 
 const cards = { label: 'See the Cards project at NCS', href: '#ncs' }
+const work = { label: 'See my work experience', href: '#experience' }
 const fireclay = { label: 'See my work at Fireclay', href: '#fireclay' }
 const hris = { label: 'See it in Staffing HRIS', href: '#staffing-hris' }
 const recruitment = { label: 'See it in the recruitment system', href: '#recruitment' }
 const documents = { label: 'See it in the document system', href: '#documents' }
 const certificates = { label: 'See the certificate', href: '#certificates' }
+const workflow = { label: 'See how the agents work together', href: '#workflow' }
 const thisSite = { label: 'See the code of this site', href: 'https://github.com/Vncntz/vncntz.github.io' }
 
 /** In the order a feature meets them. */
@@ -32,17 +34,11 @@ export const stages: ShippingStage[] = [
     name: 'Plan',
     skills: [
       {
-        id: 'claude',
-        name: 'Claude',
-        use: 'Turns a request into a spec and small tickets. I approve them before any code is written.',
-        proof: hris,
-        stop: true,
-      },
-      {
         id: 'generative-ai',
         name: 'Generative AI',
-        use: 'Part of my daily work, from the first spec to the last review.',
-        proof: certificates,
+        use: 'I match the model to the job: Fable, Opus and Sonnet in Claude, Neon and Hydrogen in Antigravity, Astra in Codex.',
+        proof: workflow,
+        stop: true,
       },
       {
         id: 'card-management',
@@ -76,6 +72,12 @@ export const stages: ShippingStage[] = [
         proof: fireclay,
       },
       {
+        id: 'jira',
+        name: 'Jira',
+        use: 'Where I pick up and track tickets at work.',
+        proof: work,
+      },
+      {
         id: 'agile',
         name: 'Agile / Scrum',
         use: 'How the Cards team works, with teammates in India and China.',
@@ -105,11 +107,17 @@ export const stages: ShippingStage[] = [
     name: 'Build',
     skills: [
       {
+        id: 'claude',
+        name: 'Claude',
+        use: 'Builds the plan once it is refined. I use Fable, Opus or Sonnet, depending on the job.',
+        proof: hris,
+        stop: true,
+      },
+      {
         id: 'java',
         name: 'Java',
         use: 'My main language. Card operations for GCash at work, and payroll that has to be right to the centavo at home.',
         proof: cards,
-        stop: true,
       },
       {
         id: 'spring-boot',
@@ -181,30 +189,23 @@ export const stages: ShippingStage[] = [
       {
         id: 'bootstrap',
         name: 'Bootstrap',
-        use: 'Ready-made parts for web pages that need to work on every screen.',
+        use: 'The screens of my college capstone, an HRIS.',
       },
       {
         id: 'php',
         name: 'PHP',
-        use: 'Server-side web work.',
+        use: 'The language of my college capstone, an HRIS.',
       },
       {
         id: 'laravel',
         name: 'Laravel',
-        use: 'My framework for web apps in PHP.',
+        use: 'The framework behind my college capstone, an HRIS.',
       },
       {
         id: 'cursor',
         name: 'Cursor',
         use: 'AI-assisted coding, debugging and code review, every day at work.',
         proof: cards,
-      },
-      {
-        id: 'antigravity',
-        name: 'Antigravity',
-        use: 'Works on screens in its own branch, and checks how they look in a real browser.',
-        proof: recruitment,
-        stop: true,
       },
       {
         id: 'visual-studio',
@@ -215,7 +216,13 @@ export const stages: ShippingStage[] = [
       {
         id: 'eclipse',
         name: 'Eclipse',
-        use: 'An editor for Java projects.',
+        use: 'One of the two Java IDEs I know well.',
+      },
+      {
+        id: 'intellij',
+        name: 'IntelliJ IDEA',
+        use: 'The other Java IDE I know well. It runs my agency systems while I work on them.',
+        proof: hris,
       },
       {
         id: 'maven',
@@ -260,8 +267,15 @@ export const stages: ShippingStage[] = [
       {
         id: 'codex',
         name: 'Codex',
-        use: 'A second agent on the code. It checks payroll math, security and migrations before a branch can merge.',
+        use: 'Refines my plan before the build, then audits the logic, security and data after it.',
         proof: hris,
+        stop: true,
+      },
+      {
+        id: 'antigravity',
+        name: 'Antigravity',
+        use: 'Audits the screens in a real browser. What it finds goes back to the builder.',
+        proof: recruitment,
         stop: true,
       },
       {
@@ -283,6 +297,12 @@ export const stages: ShippingStage[] = [
         proof: hris,
       },
       {
+        id: 'gitlab',
+        name: 'GitLab',
+        use: 'Where I work on shared code with the team at work.',
+        proof: work,
+      },
+      {
         id: 'bitbucket',
         name: 'Bitbucket',
         use: 'Where we reviewed each other’s code at Fireclay.',
@@ -291,7 +311,7 @@ export const stages: ShippingStage[] = [
       {
         id: 'postman',
         name: 'Postman',
-        use: 'For calling an API by hand before other code depends on it.',
+        use: 'I test every REST API with it.',
       },
     ],
   },

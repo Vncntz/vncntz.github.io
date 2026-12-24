@@ -19,7 +19,7 @@ import { WorkflowPanel } from './WorkflowPanel'
 
 const icons: Record<string, LucideIcon> = {
   govern: ScrollText,
-  spec: SquarePen,
+  plan: SquarePen,
   build: Hammer,
   audit: SearchCheck,
 }
@@ -73,8 +73,8 @@ export function Workflow() {
       >
         <h2 className="title-section max-w-[14ch]">AI-driven software engineering</h2>
         <p className="lede max-w-[41rem] text-ink-2 lg:pb-1.5">
-          Claude, Codex and Google Antigravity each get one job. The spec decides what gets built, and the agent that
-          wrote the code never signs it off.
+          I write the plan and Codex refines it. Claude builds it, then Antigravity and Codex audit the result. The agent
+          that wrote the code never signs it off.
         </p>
       </motion.div>
 
@@ -137,6 +137,7 @@ function StageRail({ stage, position, onPick }: PickerProps & { position: Motion
                   <Collapse as="span" open={active}>
                     <span className="block pt-1 pb-2">
                       <span className="block font-medium text-lit">{item.tool}</span>
+                      {item.models && <span className="block text-[0.9375rem] text-ink-3">{item.models}</span>}
                       <span className="mt-1.5 block max-w-[27rem] text-pretty text-ink-2">{item.body}</span>
                     </span>
                   </Collapse>
@@ -195,7 +196,7 @@ function StageTabs({ stage, onPick }: PickerProps) {
         })}
       </ol>
 
-      <div className="relative mt-5 min-h-[11rem] sm:min-h-[8.5rem] [@media(max-height:700px)]:min-h-[4.25rem]">
+      <div className="relative mt-5 min-h-[12.5rem] sm:min-h-[10rem] [@media(max-height:700px)]:min-h-[4.25rem]">
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.div
             key={item.id}
@@ -206,6 +207,9 @@ function StageTabs({ stage, onPick }: PickerProps) {
           >
             <h3 className="text-[1.75rem] leading-tight tracking-[-0.03em]">{item.title}</h3>
             <p className="mt-0.5 font-medium text-lit">{item.tool}</p>
+            {item.models && (
+              <p className="text-[0.9375rem] text-ink-3 [@media(max-height:700px)]:hidden">{item.models}</p>
+            )}
             <p className="mt-2 max-w-[36rem] text-base leading-normal text-ink-2 [@media(max-height:700px)]:hidden">
               {item.body}
             </p>

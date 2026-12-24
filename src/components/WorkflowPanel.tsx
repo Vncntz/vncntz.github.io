@@ -129,7 +129,7 @@ function AuditReport({
           <motion.li key={check.label} variants={row} className="flex items-center gap-2.5">
             <Check className="size-4 shrink-0 text-lit" strokeWidth={2.5} aria-hidden="true" />
             <span className="flex-1">{check.label}</span>
-            <span className="text-ink-3">Pass</span>
+            <span className="text-ink-3">{check.by}</span>
           </motion.li>
         ))}
       </motion.ul>

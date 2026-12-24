@@ -9,12 +9,15 @@ export interface FileLine {
 
 export interface AuditCheck {
   label: string
+  by: string
 }
 
 export interface Stage {
   id: string
   /** Who does the work at this stage. */
   tool: string
+  /** The models used there. Family names only, so a new version does not date the page. */
+  models?: string
   title: string
   body: string
   /** What has to be true before the next stage starts. */
@@ -57,7 +60,7 @@ export const stages: Stage[] = [
     lines: file(`# AGENTS.md
 
 ## Boundaries
-- Stay inside the module in the spec
+- Stay inside the module in the plan
 - Never edit a shipped migration
 
 ## Checks
@@ -68,32 +71,32 @@ export const stages: Stage[] = [
 - Builders never approve their own code`),
   },
   {
-    id: 'spec',
-    tool: 'Claude',
-    title: 'Context and spec',
-    body: 'Claude gets only the files and rules that matter for this change, then turns the request into a spec whose acceptance rules can be tested.',
-    gate: 'I approve the spec before any code is written.',
-    file: 'specs/one-deployment-at-a-time.md',
+    id: 'plan',
+    tool: 'Me, then Codex',
+    models: 'GPT Astra',
+    title: 'Plan and refine',
+    body: 'I write the plan. Codex reads it against the code, looks for gaps and turns it into acceptance rules that can be tested.',
+    gate: 'I approve the refined plan before any code is written.',
+    file: 'plans/one-deployment-at-a-time.md',
     lines: file(`# One deployment at a time
 
-## Context
-~DeploymentService.java
-~DeploymentRepository.java
-
-## Rule
+## My plan
 A worker can't be deployed to two
 clients on the same date.
 
-## Acceptance
-A1  Overlapping dates are rejected
-A2  Back-to-back dates are allowed
-A3  The error names the other client`),
+## Refined by Codex
+~DeploymentService.java
+~DeploymentRepository.java
++Overlapping dates are rejected @A1
++Back-to-back dates are allowed @A2
++The error names the client @A3`),
   },
   {
     id: 'build',
-    tool: 'Codex',
-    title: 'Spec to code',
-    body: 'Codex builds the approved spec and nothing else. Each acceptance rule becomes a test, so the result is judged against the spec.',
+    tool: 'Claude',
+    models: 'Fable, Opus and Sonnet',
+    title: 'Plan to code',
+    body: 'Claude builds the refined plan and nothing else. Each acceptance rule becomes a test, so the result is judged against the plan.',
     gate: 'The build is green and every rule has a test.',
     file: 'DeploymentService.java',
     lines: file(`~@Transactional
@@ -113,19 +116,20 @@ A3  The error names the other client`),
   },
   {
     id: 'audit',
-    tool: 'Google Antigravity',
+    tool: 'Antigravity and Codex',
+    models: 'Gemini Neon and Hydrogen, GPT Astra',
     title: 'Independent audit',
-    body: 'A separate agent that never saw the build conversation checks the change against the spec. Anything it finds goes back to the builder.',
+    body: 'Antigravity checks the screens in a real browser. Codex checks the logic, security and data. What they find goes back to Claude.',
     gate: 'No open findings. Then I review and merge.',
     file: 'Audit report',
     audit: {
       checks: [
-        { label: 'A1 to A3 each have a passing test' },
-        { label: 'Only the deployment module changed' },
-        { label: 'No shipped migration was edited' },
+        { label: 'The error fits and reads well on a phone', by: 'Antigravity' },
+        { label: 'A1 to A3 each have a passing test', by: 'Codex' },
+        { label: 'No shipped migration was edited', by: 'Codex' },
       ],
       finding: 'If two coordinators save at the same moment, both pass the overlap check.',
-      steps: ['Sent back to Codex', 'Worker row is now locked first', 'Audited again, clear'],
+      steps: ['Sent back to Claude', 'Worker row is now locked first', 'Audited again, clear'],
     },
   },
 ]
