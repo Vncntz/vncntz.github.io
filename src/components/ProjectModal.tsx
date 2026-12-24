@@ -79,13 +79,13 @@ interface StripProps {
 
 /** Small pictures to switch between, with the caption of the one on show. */
 function Strip({ project, screenshots, hasVideo, shown, onShow }: StripProps) {
-  const button = 'relative aspect-video w-[5.5rem] overflow-hidden rounded-lg transition-opacity sm:w-28'
+  const button = 'relative aspect-video w-24 min-w-0 overflow-hidden rounded-lg transition-opacity sm:w-28'
   const state = (current: boolean) =>
     current ? 'shadow-[0_0_0_2px_#000,0_0_0_4px_#f5f5f7]' : 'opacity-60 hover:opacity-100'
 
   return (
     <div className="relative mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
-      <div role="group" aria-label={`${project.title} screenshots`} className="flex gap-3">
+      <div role="group" aria-label={`${project.title} screenshots`} className="flex min-w-0 gap-3">
         {hasVideo && (
           <motion.button
             type="button"

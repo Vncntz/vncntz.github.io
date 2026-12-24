@@ -33,12 +33,15 @@ export function ProjectMedia({ project, active }: ProjectMediaProps) {
   }
   if (thumbnail) {
     return (
-      <img
-        src={thumbnail}
-        alt=""
-        loading="lazy"
-        className={`size-full object-cover transition-transform duration-700 ease-out ${active ? 'scale-[1.04]' : ''}`}
-      />
+      <>
+        <img
+          src={thumbnail}
+          alt=""
+          loading="lazy"
+          className={`size-full object-cover transition-transform duration-700 ease-out ${active ? 'scale-[1.04]' : ''}`}
+        />
+        {project.clipUrl && <Clip src={resolveAsset(project.clipUrl)} active={active} />}
+      </>
     )
   }
   if (screenshot) return <AppWindow src={resolveAsset(screenshot.src)} active={active} />
@@ -58,6 +61,39 @@ function AppWindow({ src, active }: { src: string; active: boolean }) {
         className={`absolute top-[11%] left-[8%] h-auto w-[136%] max-w-none rounded-tl-xl shadow-[0_0_0_1px_rgb(255_255_255/0.14),0_30px_80px_rgb(0_0_0/0.55)] transition-transform duration-700 ease-out ${active ? '-translate-x-[3%] -translate-y-[2%]' : ''}`}
       />
     </span>
+  )
+}
+
+/** Fades in over the thumbnail while the card is active. Nothing is downloaded before that. */
+function Clip({ src, active }: { src: string; active: boolean }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  const [playing, setPlaying] = useState(false)
+
+  useEffect(() => {
+    const video = ref.current
+    if (!video) return
+    if (active) {
+      // play() rejects when the browser blocks it or the pointer leaves first. The thumbnail stays.
+      video.play().catch(() => {})
+    } else {
+      video.pause()
+    }
+  }, [active])
+
+  return (
+    <video
+      ref={ref}
+      src={src}
+      muted
+      loop
+      playsInline
+      preload="none"
+      tabIndex={-1}
+      aria-hidden="true"
+      onPlaying={() => setPlaying(true)}
+      onPause={() => setPlaying(false)}
+      className={`pointer-events-none absolute inset-0 size-full object-cover transition-opacity duration-500 ${active && playing ? '' : 'opacity-0'}`}
+    />
   )
 }
 
@@ -98,7 +134,7 @@ function SilentPreview({
       tabIndex={-1}
       aria-hidden="true"
       onError={onError}
-      className="size-full object-cover"
+      className="pointer-events-none size-full object-cover"
     />
   )
 }

@@ -40,6 +40,8 @@ export interface Project {
   /** Shown after every caption, such as a note that the data is made up. */
   screenshotNote?: string
   videoUrl: string
+  /** A short silent clip in public/clips/. The card plays it on hover until there is a promo reel. */
+  clipUrl?: string
   /** Built-in animated artwork, used when there is no picture or video. */
   artwork: 'archipelago' | 'modules' | 'pipeline' | 'vault' | 'window'
   /** Set to true to take a card off the site without deleting it. */
@@ -53,11 +55,31 @@ export const projects: Project[] = [
     tagline:
       'A solo-dev 2D pixel-art god game and colony sim, seen from above and inspired by pre-colonial Philippine folklore.',
     category: 'Indie Games',
+    status: 'In progress',
     techStack: ['Godot 4', 'C#', '.NET 10'],
     githubUrl: '',
     liveUrl: '',
-    thumbnailUrl: '',
+    thumbnailUrl: '/screenshots/bathala-island.webp',
+    screenshots: [
+      {
+        src: '/screenshots/bathala-island.webp',
+        caption: 'Every island grows from a seed, with its own forests, rivers and reef.',
+      },
+      {
+        src: '/screenshots/bathala-camp.webp',
+        caption: 'A villager heads home at dusk to a camp they built.',
+      },
+      {
+        src: '/screenshots/bathala-villager.webp',
+        caption: 'A villager has their own skills, needs and tools, and decides what to do next.',
+      },
+      {
+        src: '/screenshots/bathala-storm.webp',
+        caption: 'Lightning strikes the jungle in a thunderstorm.',
+      },
+    ],
     videoUrl: '',
+    clipUrl: '/clips/bathala.mp4',
     artwork: 'archipelago',
   },
   {
