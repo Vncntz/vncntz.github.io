@@ -108,7 +108,7 @@ export function ProjectCard({ project, wide, settled, onOpen, ref }: ProjectCard
 /** Glass badge on the poster. The ring sweeps round while the preview is running. */
 function PromoBadge({ hasVideo, active }: { hasVideo: boolean; active: boolean }) {
   return (
-    <span className="glass absolute bottom-4 left-4 flex items-center gap-2.5 rounded-full py-1.5 pr-4 pl-1.5 text-[0.9375rem] font-medium text-white [--glass:rgb(20_20_24/0.5)] [--glass-edge:rgb(255_255_255/0.14)] [--glass-top:rgb(255_255_255/0.24)] sm:bottom-5 sm:left-5">
+    <span className="glass absolute bottom-4 left-4 flex items-center gap-2.5 rounded-full py-1.5 pr-4 pl-1.5 text-[0.9375rem] font-medium text-white [--glass:rgb(20_20_24/0.68)] [--glass-edge:rgb(255_255_255/0.14)] [--glass-top:rgb(255_255_255/0.24)] sm:bottom-5 sm:left-5">
       <span className="relative grid size-8 place-items-center">
         <svg viewBox="0 0 32 32" className="absolute inset-0 -rotate-90" aria-hidden="true">
           <circle cx="16" cy="16" r="14.5" fill="none" stroke="#fff" strokeOpacity="0.28" strokeWidth="2" />

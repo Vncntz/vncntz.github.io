@@ -136,7 +136,8 @@ export const projects: Project[] = [
       },
     ],
     screenshotNote: 'All data shown is made up.',
-    videoUrl: '',
+    videoUrl: '/videos/recruitment.mp4',
+    clipUrl: '/clips/recruitment.mp4',
     artwork: 'pipeline',
   },
   {
