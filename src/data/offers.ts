@@ -41,6 +41,15 @@ export const offers: Offer[] = [
   },
 ]
 
+/** The film under the four examples. The clip plays once, without sound, before anyone presses play. */
+export const film = {
+  title: 'Custom business systems, built around the way you work',
+  length: '1:24',
+  videoUrl: '/videos/offers.mp4',
+  clipUrl: '/clips/offers.mp4',
+  posterUrl: '/screenshots/offers-film.webp',
+}
+
 /** What the shop in the business systems example sells. Prices are in pesos. */
 export const products = [
   { name: 'Mug', price: 250 },

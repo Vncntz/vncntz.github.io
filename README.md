@@ -47,7 +47,7 @@ thumbnail or the first screenshot.
 | Company badges | `badges` on each job in `src/data/experience.ts`, with the logo in `public/logos/` |
 | AI workflow stages | `src/data/workflow.ts` |
 | Skills in "How I ship" | `src/data/shipping.ts`, in groups of up to 9 |
-| What you offer, and what the four examples show | `src/data/offers.ts` |
+| What you offer, what the four examples show, and the film under them | `src/data/offers.ts` |
 | Answers in the "Ask me" chat | `src/data/answers.ts`. `asks` holds the words a visitor may use. Jobs, skills, projects and certificates are added from the files above |
 | Certificate pictures | `public/certificates/` |
 | Projects | `src/data/projects.ts` |

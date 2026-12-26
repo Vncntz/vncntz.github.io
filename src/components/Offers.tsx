@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { audience, offers, sampleCompany } from '../data/offers'
 import { settle } from '../lib/motion'
 import { useMediaQuery } from '../lib/useMediaQuery'
+import { OfferFilm } from './OfferFilm'
 import { OfferPanel } from './OfferPanel'
 
 /** Four offers, each with an example to play with. The visitor's company name goes into all of them. */
@@ -75,6 +76,8 @@ export function Offers() {
             />
           ))}
         </ul>
+
+        <OfferFilm typed={typed.trim()} />
       </div>
     </section>
   )
