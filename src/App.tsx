@@ -5,6 +5,7 @@ import { Contact } from './components/Contact'
 import { Experience } from './components/Experience'
 import { Hero } from './components/Hero'
 import { Navbar } from './components/Navbar'
+import { Offers } from './components/Offers'
 import { Projects } from './components/Projects'
 import { ScrollProgress } from './components/ScrollProgress'
 import { Shipping } from './components/Shipping'
@@ -20,6 +21,7 @@ export function App() {
         <Experience />
         <Workflow />
         <Shipping />
+        <Offers />
         <Projects />
         <Community />
       </main>

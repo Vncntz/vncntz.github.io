@@ -12,7 +12,8 @@ Rules for any agent (Claude, Codex, Antigravity) working in this repository.
 ## Conventions
 
 - Follow `docs/design.md`. Use the colour tokens in `src/index.css`, never raw hex in a component.
-  The artwork, the hero card and the closing section keep the same colours in both themes, so they are the exceptions.
+  The artwork, the hero card, the closing section and the old system in `UpgradeDemo` keep the same colours in both themes,
+  so they are the exceptions.
 - One component per file in `src/components/`. Shared springs come from `src/lib/motion.ts`.
 - Animate only `transform` and `opacity` on scroll. For open and close, use `Collapse`: a Motion `height: "auto"` animation
   cancels smooth scrolling if it runs at the same time.

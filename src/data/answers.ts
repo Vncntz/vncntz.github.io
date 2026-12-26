@@ -7,6 +7,7 @@
 import type { Answer } from '../lib/ask.ts'
 import { events } from './community.ts'
 import { credentials, roles } from './experience.ts'
+import { offers } from './offers.ts'
 import { profile } from './profile.ts'
 import { projects } from './projects.ts'
 import { groups } from './shipping.ts'
@@ -233,9 +234,16 @@ const written: Answer[] = [
   {
     id: 'hire',
     title: 'Working with me',
-    asks: 'hire hiring available availability freelance contract job offer open opportunities recruit start notice looking remote onsite relocate fulltime parttime visa make website',
+    asks: 'hire hiring available availability freelance contract job open opportunities recruit start notice looking remote onsite relocate fulltime parttime visa make website',
     text: 'Email me what you’re building and when you need it, and I’ll tell you if I can take it on. My availability isn’t listed here.',
     links: [email, linkedIn],
+  },
+  {
+    id: 'offers',
+    title: 'What I can offer',
+    asks: 'offer offers offering service services provide help business company upgrade migrate build system website',
+    text: `${list(offers.map(({ title }) => title))}. Email me what you need, and I’ll send a quote.`,
+    links: [{ label: 'See what I can offer', href: '#offers' }, email],
   },
   {
     id: 'rates',
@@ -321,6 +329,7 @@ export const answers: Answer[] = [...written, ...fromProjects, ...fromGroups, ..
 /** Shown before the first question, and after an answer when they were not asked yet. */
 export const suggestions = [
   'What do you do now?',
+  'What can you offer?',
   'How do you build with AI?',
   'Which projects are your own?',
   'Do you know Spring Boot?',
