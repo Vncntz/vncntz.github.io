@@ -54,6 +54,9 @@ thumbnail or the first screenshot.
 | Community events and photos | `src/data/community.ts`, with the photos in `public/community/` |
 | Colours | the top of `src/index.css` |
 
+Visits are counted by Cloudflare Web Analytics, without cookies. The code is at the end of `index.html`, and the numbers are
+in the Cloudflare dashboard under Web Analytics.
+
 The visual rules are in [`docs/design.md`](docs/design.md).
 
 ## Run it on your computer
