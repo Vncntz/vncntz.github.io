@@ -43,6 +43,7 @@ video controls and the modal backdrop. Panels in the page flow are solid.
 - Springs: anything that answers a tap or click (`src/lib/motion.ts`). Company badges spin with the flick and stop on a face.
 - "What I can offer": the visitor's company name is part of the heading and runs through all four examples. On wide screens
   the panels slide open one at a time. Stacked, they are all open. Each example plays one step by itself, once, and then waits.
+  Business systems shows two chains, sales and hiring, and one tap runs through the whole chain.
 - Only `transform` and `opacity` animate on scroll. Canvas art redraws on change, at pixel-art frame
   rates, and only while on screen.
 - `prefers-reduced-motion`: pinned sections unpin, the workflow becomes plain tabs, art holds still.

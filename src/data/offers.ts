@@ -9,7 +9,7 @@ export interface Offer {
   proof: { label: string; href: string }
 }
 
-export const audience = 'For small and mid-size businesses, such as manpower agencies.'
+export const audience = 'For small and mid-size businesses in any industry.'
 
 /** Shown until a visitor types a name. Made up. */
 export const sampleCompany = 'Tala Bakery'
@@ -18,8 +18,8 @@ export const offers: Offer[] = [
   {
     id: 'systems',
     title: 'Business systems',
-    text: 'HR, recruitment and document systems built around how your company already works, so nobody types the same thing twice.',
-    proof: { label: 'See the HRIS I’m building', href: '#staffing-hris' },
+    text: 'ERP, inventory, point of sale, HR, payroll and more, built around how your company already works. Enter something once, and every part knows.',
+    proof: { label: 'See my ERP work', href: '#fireclay' },
   },
   {
     id: 'websites',
@@ -41,7 +41,14 @@ export const offers: Offer[] = [
   },
 ]
 
-/** The made-up applicants in the business systems example. */
+/** What the shop in the business systems example sells. Prices are in pesos. */
+export const products = [
+  { name: 'Mug', price: 250 },
+  { name: 'Shirt', price: 480 },
+  { name: 'Bag', price: 650 },
+]
+
+/** The made-up applicants in the same example. */
 export const applicants = ['Ana', 'Ben', 'Carla']
 
 export interface Palette {

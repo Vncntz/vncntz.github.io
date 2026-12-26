@@ -55,6 +55,8 @@ const expected: Record<string, string> = {
   'What can you offer?': 'offers',
   'What services do you offer?': 'offers',
   'Can you help my business?': 'offers',
+  'Can you build a POS system?': 'offers',
+  'Do you build enterprise systems?': 'offers',
   'How much do you charge?': 'rates',
   'What is your phone number?': 'private',
   'Where do you live?': 'private',

@@ -1,6 +1,6 @@
 import { Banknote, FileCheck, RotateCcw, UserRoundPlus } from 'lucide-react'
 import { LayoutGroup, motion } from 'motion/react'
-import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { applicants } from '../../data/offers'
 import { settle, snappy } from '../../lib/motion'
 import { DemoFrame, type DemoProps } from './DemoFrame'
@@ -13,7 +13,7 @@ const lanes = [
 const last = lanes.length - 1
 
 /** One tap carries a person through three systems. */
-export function HireDemo({ company, live }: DemoProps) {
+export function HireDemo({ company, live, picker }: DemoProps & { picker: ReactNode }) {
   const group = useId()
   const [places, setPlaces] = useState(() => applicants.map(() => 0))
   const timers = useRef<number[]>([])
@@ -50,16 +50,19 @@ export function HireDemo({ company, live }: DemoProps) {
     <DemoFrame
       title={`${company} staff`}
       aside={
-        done && (
-          <button
-            type="button"
-            onClick={restart}
-            className="flex h-8 items-center gap-1.5 rounded-full px-3 font-medium text-ink-2 hover:text-ink"
-          >
-            <RotateCcw className="size-3.5" aria-hidden="true" />
-            Start again
-          </button>
-        )
+        <span className="flex shrink-0 items-center gap-1">
+          {done && (
+            <button
+              type="button"
+              onClick={restart}
+              aria-label="Start again"
+              className="grid size-9 place-items-center rounded-full text-ink-2 hover:text-ink"
+            >
+              <RotateCcw className="size-4" aria-hidden="true" />
+            </button>
+          )}
+          {picker}
+        </span>
       }
       hint={done ? 'Three people hired, and each name was typed once.' : 'Tap a person to hire them.'}
     >

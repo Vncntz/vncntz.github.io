@@ -241,7 +241,7 @@ const written: Answer[] = [
   {
     id: 'offers',
     title: 'What I can offer',
-    asks: 'offer offers offering service services provide help business company upgrade migrate build system website',
+    asks: 'offer offers offering service services provide help business company upgrade migrate build system website enterprise pos point sale erp shop store',
     text: `${list(offers.map(({ title }) => title))}. Email me what you need, and I’ll send a quote.`,
     links: [{ label: 'See what I can offer', href: '#offers' }, email],
   },

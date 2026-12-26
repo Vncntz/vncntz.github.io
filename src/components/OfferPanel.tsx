@@ -6,12 +6,12 @@ import { profile } from '../data/profile'
 import { settle } from '../lib/motion'
 import { CheckDemo } from './offers/CheckDemo'
 import type { DemoProps } from './offers/DemoFrame'
-import { HireDemo } from './offers/HireDemo'
+import { SystemsDemo } from './offers/SystemsDemo'
 import { UpgradeDemo } from './offers/UpgradeDemo'
 import { WebsiteDemo } from './offers/WebsiteDemo'
 
 const demos: Record<OfferId, ComponentType<DemoProps>> = {
-  systems: HireDemo,
+  systems: SystemsDemo,
   websites: WebsiteDemo,
   upgrades: UpgradeDemo,
   ai: CheckDemo,
