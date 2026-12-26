@@ -205,7 +205,7 @@ export const projects: Project[] = [
       },
     ],
     screenshotNote: 'The agencies and jobs are made up, and the photos are samples.',
-    videoUrl: '',
+    videoUrl: '/videos/website.mp4',
     clipUrl: '/clips/website.mp4',
     artwork: 'window',
   },
