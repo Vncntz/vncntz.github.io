@@ -15,5 +15,6 @@ export const sections = [
   { id: 'workflow', label: 'AI workflow' },
   { id: 'shipping', label: 'How I ship' },
   { id: 'projects', label: 'Projects' },
+  { id: 'community', label: 'Community' },
   { id: 'contact', label: 'Contact' },
 ] as const

@@ -5,6 +5,7 @@
  * step with the page. Only add an answer that is true and fine for anyone to read.
  */
 import type { Answer } from '../lib/ask.ts'
+import { events } from './community.ts'
 import { credentials, roles } from './experience.ts'
 import { profile } from './profile.ts'
 import { projects } from './projects.ts'
@@ -201,6 +202,18 @@ const written: Answer[] = [
     asks: 'education college school university degree study studied graduate capstone thesis course',
     text: 'My college capstone was an HRIS, built with PHP, Laravel and Bootstrap. For anything else about my studies, email me.',
     links: [email],
+  },
+  {
+    id: 'community',
+    title: 'Community',
+    asks: 'community event events gdg devfest google developer group meetup conference facilitator volunteer speaker talk codelab workshop join attend',
+    text: events
+      .map(({ role, title, host, place, date }) => {
+        const where = [host, place, title.includes(date) ? '' : date].filter(Boolean).join(', ')
+        return `${role} at ${title}${where ? ` (${where})` : ''}.`
+      })
+      .join(' '),
+    links: [{ label: 'See the events', href: '#community' }],
   },
   {
     id: 'team',

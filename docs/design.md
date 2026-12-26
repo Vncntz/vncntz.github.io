@@ -39,7 +39,7 @@ video controls and the modal backdrop. Panels in the page flow are solid.
 ## Motion
 
 - Scroll-linked: the progress bar, the hero card, the experience rail, the workflow stack, the lamp behind the skills, project
-  posters, the closing window. These follow the scrollbar and stop when it stops.
+  posters, the pile of community photos that deals itself out, the closing window. These follow the scrollbar and stop when it stops.
 - Springs: anything that answers a tap or click (`src/lib/motion.ts`). Company badges spin with the flick and stop on a face.
 - Only `transform` and `opacity` animate on scroll. Canvas art redraws on change, at pixel-art frame
   rates, and only while on screen.

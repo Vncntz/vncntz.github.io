@@ -50,6 +50,7 @@ thumbnail or the first screenshot.
 | Answers in the "Ask me" chat | `src/data/answers.ts`. `asks` holds the words a visitor may use. Jobs, skills, projects and certificates are added from the files above |
 | Certificate pictures | `public/certificates/` |
 | Projects | `src/data/projects.ts` |
+| Community events and photos | `src/data/community.ts`, with the photos in `public/community/` |
 | Colours | the top of `src/index.css` |
 
 The visual rules are in [`docs/design.md`](docs/design.md).
