@@ -33,6 +33,8 @@ export interface Project {
   /** Leave empty to hide the button, for example while the repository is private. */
   githubUrl: string
   liveUrl: string
+  /** The words on that button, such as a note that it needs a password. "Live site" when left out. */
+  liveLabel?: string
   /** An image in public/thumbnails/, or a full URL. Fills the whole card. */
   thumbnailUrl: string
   /** Real screens, shown one at a time when the card is opened. */
@@ -170,6 +172,42 @@ export const projects: Project[] = [
     videoUrl: '/videos/documents.mp4',
     clipUrl: '/clips/documents.mp4',
     artwork: 'vault',
+  },
+  {
+    id: 'agency-website',
+    title: 'Manpower Agency Website',
+    tagline:
+      'A website any manpower agency can make its own. Change the name, logo and colours, and every page follows. People look for work and apply in English or Filipino, and companies ask for staff.',
+    category: 'Enterprise & Web',
+    status: 'Concept demo',
+    techStack: ['TypeScript', 'React', 'Cloudflare Workers', 'D1'],
+    githubUrl: '',
+    // Opens on one of the made-up agencies.
+    liveUrl: 'https://agency-website.vincent-demos.workers.dev/?agency=habi',
+    liveLabel: 'Demo (password needed)',
+    thumbnailUrl: '',
+    screenshots: [
+      {
+        src: '/screenshots/website-home.webp',
+        caption: 'The home page asks one thing first: do you need a job, or do you need staff?',
+      },
+      {
+        src: '/screenshots/website-rebrand.webp',
+        caption: 'The same site as another agency, with its own name, colours, shapes and photos.',
+      },
+      {
+        src: '/screenshots/website-jobs.webp',
+        caption: 'Job search by the work you do or the place you can travel to.',
+      },
+      {
+        src: '/screenshots/website-id.webp',
+        caption: 'A company ID turns in 3D as you scroll through the steps to a first day.',
+      },
+    ],
+    screenshotNote: 'The agencies and jobs are made up, and the photos are samples.',
+    videoUrl: '',
+    clipUrl: '/clips/website.mp4',
+    artwork: 'window',
   },
   // Template: copy this block for a new project, and set hidden to false to show it.
   {

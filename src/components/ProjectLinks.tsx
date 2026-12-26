@@ -15,8 +15,8 @@ export function ProjectLinks({ project }: { project: Project }) {
         </a>
       )}
       {project.liveUrl && (
-        <a href={project.liveUrl} className={style} aria-label={`${project.title}, live site`}>
-          Live site
+        <a href={project.liveUrl} className={style} aria-label={`${project.title}: ${project.liveLabel ?? 'Live site'}`}>
+          {project.liveLabel ?? 'Live site'}
           <ArrowUpRight className="size-4" />
         </a>
       )}
