@@ -19,7 +19,7 @@ export const offers: Offer[] = [
     id: 'systems',
     title: 'Business systems',
     text: 'ERP, inventory, point of sale, HR, payroll and more, built around how your company already works. Enter something once, and every part knows.',
-    proof: { label: 'See my ERP work', href: '#fireclay' },
+    proof: { label: 'See my projects', href: '#projects' },
   },
   {
     id: 'websites',
@@ -30,8 +30,8 @@ export const offers: Offer[] = [
   {
     id: 'upgrades',
     title: 'Backend and system upgrades',
-    text: 'Java and Spring Boot APIs, and careful moves from an old system to a new one. It’s the work I do every day on the Cards project.',
-    proof: { label: 'See my work for GCash at NCS', href: '#ncs' },
+    text: 'Java and Spring Boot APIs, and careful moves from an old system to a new one. It’s the work I do every day for GCash at NCS.',
+    proof: { label: 'See my projects', href: '#projects' },
   },
   {
     id: 'ai',
