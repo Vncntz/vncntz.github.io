@@ -20,8 +20,13 @@ const [main, ...others] = events
 
 const where = (event: CommunityEvent) => [event.host, event.place, event.date].filter(Boolean).join(', ')
 
+interface OpenPhoto {
+  photos: Photo[]
+  index: number
+}
+
 export function Community() {
-  const [open, setOpen] = useState<number | null>(null)
+  const [open, setOpen] = useState<OpenPhoto | null>(null)
   const close = useCallback(() => setOpen(null), [])
 
   return (
@@ -46,29 +51,36 @@ export function Community() {
           {main.summary && <p className="max-w-[34rem] text-ink-2">{main.summary}</p>}
         </motion.div>
 
-        {main.photos.length > 0 && <PhotoWall photos={main.photos} onOpen={setOpen} />}
+        {main.photos.length > 0 && <PhotoWall photos={main.photos} onOpen={(index) => setOpen({ photos: main.photos, index })} />}
 
         <ul className="mt-14 sm:mt-20">
           {others.map((event) => (
             <li
               key={event.id}
               id={event.id}
-              className="grid scroll-mt-28 gap-x-16 gap-y-2 border-t border-line py-7 lg:grid-cols-[1.1fr_1fr]"
+              className="scroll-mt-28 border-t border-line py-7"
             >
-              <div>
-                <h3 className="text-[clamp(1.25rem,2vw,1.5rem)] leading-tight tracking-[-0.025em]">{event.title}</h3>
-                <p className="mt-1 text-ink-2">
-                  {event.role}. {where(event)}
-                </p>
+              <div className="grid gap-x-16 gap-y-2 lg:grid-cols-[1.1fr_1fr]">
+                <div>
+                  <h3 className="text-[clamp(1.25rem,2vw,1.5rem)] leading-tight tracking-[-0.025em]">{event.title}</h3>
+                  <p className="mt-1 text-ink-2">
+                    {event.role}. {where(event)}
+                  </p>
+                </div>
+                {event.summary && <p className="max-w-[34rem] text-ink-2">{event.summary}</p>}
               </div>
-              {event.summary && <p className="max-w-[34rem] text-ink-2">{event.summary}</p>}
+              {event.photos.length > 0 && (
+                <PhotoWall small photos={event.photos} onOpen={(index) => setOpen({ photos: event.photos, index })} />
+              )}
             </li>
           ))}
         </ul>
       </div>
 
       <AnimatePresence>
-        {open !== null && <PhotoModal photos={main.photos} index={open} onChange={setOpen} onClose={close} />}
+        {open && (
+          <PhotoModal {...open} onChange={(index) => setOpen({ photos: open.photos, index })} onClose={close} />
+        )}
       </AnimatePresence>
     </section>
   )
@@ -76,19 +88,21 @@ export function Community() {
 
 interface PhotosProps {
   photos: Photo[]
+  /** One low row on a wide screen, for the events below the first. */
+  small?: boolean
   onOpen: (index: number) => void
 }
 
 /** A pile of prints that deals itself out into rows as the page scrolls. */
-function PhotoWall({ photos, onOpen }: PhotosProps) {
+function PhotoWall({ photos, small = false, onOpen }: PhotosProps) {
   const wall = useRef<HTMLUListElement>(null)
   const { scrollYProgress } = useScroll({ target: wall, offset: ['start 0.8', 'start 0.25'] })
   const dealt = useSpring(scrollYProgress, follow)
   const phone = useMediaQuery('(max-width: 639px)')
-  const rows = toRows(photos, phone ? 1.8 : 3)
+  const rows = toRows(photos, phone ? 1.8 : small ? 6 : 3)
 
   return (
-    <ul ref={wall} className="relative mt-10 flex flex-col gap-2.5 sm:mt-16 sm:gap-4">
+    <ul ref={wall} className={`relative flex flex-col gap-2.5 sm:gap-4 ${small ? 'mt-7 sm:mt-10' : 'mt-10 sm:mt-16'}`}>
       {rows.map((row, n) => {
         const first = rows.slice(0, n).reduce((sum, { length }) => sum + length, 0)
         const wide = row.reduce((sum, photo) => sum + ratio(photo), 0)

@@ -43,6 +43,7 @@ const expected: Record<string, string> = {
   'Were you at DevFest?': 'community',
   'Do you join community events?': 'community',
   'Did you facilitate a GDG event?': 'community',
+  'Did you go to Google I/O Extended?': 'community',
   'Where did you study?': 'education',
   'What was your capstone?': 'education',
   'How can I reach you?': 'contact',

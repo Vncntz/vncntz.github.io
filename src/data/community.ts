@@ -58,6 +58,41 @@ export const events: [CommunityEvent, ...CommunityEvent[]] = [
     ],
   },
   {
+    id: 'io-extended',
+    role: 'Attendee',
+    title: 'Google I/O Extended Manila 2025',
+    host: 'GDG Manila',
+    place: 'Accenture People Hub, Taguig',
+    date: '26 Jul 2025',
+    summary: 'I went to talks on the rise of AI agents, and on AI as a help to people and not a replacement.',
+    photos: [
+      {
+        src: '/community/io-group.webp',
+        width: 1800,
+        height: 939,
+        caption: 'The Google I/O Extended Manila group photo. I am the one in focus.',
+      },
+      {
+        src: '/community/io-badge.webp',
+        width: 860,
+        height: 1138,
+        caption: 'My attendee badge.',
+      },
+      {
+        src: '/community/io-agents.webp',
+        width: 1262,
+        height: 642,
+        caption: 'A talk on the rise of AI agents.',
+      },
+      {
+        src: '/community/io-quote.webp',
+        width: 726,
+        height: 564,
+        caption: '“AI is here to help us, not replace us.”',
+      },
+    ],
+  },
+  {
     id: 'cloud-next-extended',
     role: 'Participant',
     title: 'Cloud Next Extended 2025',

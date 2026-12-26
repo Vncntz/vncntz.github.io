@@ -206,7 +206,7 @@ const written: Answer[] = [
   {
     id: 'community',
     title: 'Community',
-    asks: 'community event events gdg devfest google developer group meetup conference facilitator volunteer speaker talk codelab workshop join attend',
+    asks: 'community event events gdg devfest google developer group meetup conference facilitator volunteer speaker talk codelab workshop join attend extended io i/o',
     text: events
       .map(({ role, title, host, place, date }) => {
         const where = [host, place, title.includes(date) ? '' : date].filter(Boolean).join(', ')
